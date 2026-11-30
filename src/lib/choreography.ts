@@ -35,7 +35,7 @@ export const ACT_KEYFRAMES: readonly ActKeyframe[] = [
     act: 'studio-lab',
     position: [0.0, -0.02, 0.0],
     rotation: [0.04, 6.28, 0.0],
-    scale: 0.72,
+    scale: 0.66,
     lightMood: 'studio',
   },
   {
@@ -63,6 +63,23 @@ function smoothstep(t: number): number {
   return t * t * (3 - 2 * t);
 }
 
+/**
+ * Holds the Studio Lab pose dead-center across the landing/inspection plateau
+ * [0.76, 0.81] while smoothly bridging from Zero Sugar (0.55) and to Closing (1.0).
+ */
+function mapProgressWithStudioPlateau(clamped: number): number {
+  if (clamped <= 0.55) {
+    return clamped;
+  }
+  if (clamped < 0.76) {
+    return 0.55 + ((clamped - 0.55) / (0.76 - 0.55)) * (0.8 - 0.55);
+  }
+  if (clamped <= 0.81) {
+    return 0.8;
+  }
+  return 0.8 + ((clamped - 0.81) / (1.0 - 0.81)) * (1.0 - 0.8);
+}
+
 export function getViewportTier(width: number): ViewportTier {
   if (width < 640) {
     return 'mobile';
@@ -74,7 +91,7 @@ export function getViewportTier(width: number): ViewportTier {
 }
 
 export function getResponsivePose(progress: number, tier: ViewportTier): CanPose {
-  const clamped = clampUnit(progress);
+  const clamped = mapProgressWithStudioPlateau(clampUnit(progress));
 
   let prev = ACT_KEYFRAMES[0];
   let next = ACT_KEYFRAMES[ACT_KEYFRAMES.length - 1];

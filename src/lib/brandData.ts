@@ -56,16 +56,16 @@ export const CAMERA_PRESETS: CameraPreset[] = [
     label: 'Front Label',
     description: 'Square-on view of the bright Coca-Cola script and sweeping Dynamic Ribbon.',
     rotation: [0.04, 0, 0],
-    elevation: 0.04,
-    scale: 0.76,
+    elevation: 0.0,
+    scale: 0.66,
   },
   {
     id: 'crown',
     label: 'Chilled Top',
     description: 'Right over the brushed silver rim and tab where the ice-cold fizz starts.',
     rotation: [0.95, 0.45, 0],
-    elevation: 0.08,
-    scale: 0.78,
+    elevation: 0.0,
+    scale: 0.66,
   },
   {
     id: 'ribbon',
@@ -73,7 +73,7 @@ export const CAMERA_PRESETS: CameraPreset[] = [
     description: 'Three-quarter turn catching studio highlights across the wave and cold droplets.',
     rotation: [-0.08, 1.35, -0.1],
     elevation: 0.0,
-    scale: 0.76,
+    scale: 0.66,
   },
   {
     id: 'profile',
@@ -81,7 +81,7 @@ export const CAMERA_PRESETS: CameraPreset[] = [
     description: 'Full upright view of the classic 355 mL can ready to crack open.',
     rotation: [0.02, Math.PI, 0.08],
     elevation: 0.0,
-    scale: 0.74,
+    scale: 0.66,
   },
 ];
 

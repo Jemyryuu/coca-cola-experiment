@@ -116,6 +116,20 @@ describe('choreography pose interpolation', () => {
     expect(Math.abs(lab.position[0])).toBeLessThan(0.05);
   });
 
+  it('holds Studio Lab dead-center at scale 0.66 across the 0.76-0.81 landing plateau', () => {
+    for (const p of [0.76, 0.77, 0.8, 0.81]) {
+      const pose = getResponsivePose(p, 'desktop');
+      expect(pose.position[0]).toBeCloseTo(0, 5);
+      expect(pose.position[1]).toBeCloseTo(-0.02, 5);
+      expect(pose.position[2]).toBeCloseTo(0, 5);
+      expect(pose.rotation[0]).toBeCloseTo(0.04, 5);
+      expect(pose.rotation[1]).toBeCloseTo(6.28, 5);
+      expect(pose.rotation[2]).toBeCloseTo(0, 5);
+      expect(pose.scale).toBeCloseTo(0.66, 5);
+      expect(pose.lightMood).toBe('studio');
+    }
+  });
+
   it('maps scroll progress cleanly to all five act IDs', () => {
     expect(getActiveActForProgress(-0.1)).toBe('hero');
     expect(getActiveActForProgress(0.02)).toBe('hero');

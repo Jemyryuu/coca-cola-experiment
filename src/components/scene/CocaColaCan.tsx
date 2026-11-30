@@ -168,7 +168,9 @@ export function CocaColaCan({
             : 1.0;
       targetX = 0;
       targetY =
-        (viewportTier === 'mobile' ? 0.3 : -0.02) + activePreset.elevation * 0.4;
+        viewportTier === 'mobile'
+          ? 0.3 + activePreset.elevation * 0.4
+          : -0.02;
       targetZ = 0;
       targetRotX = activePreset.rotation[0];
       targetRotY = activePreset.rotation[1];
