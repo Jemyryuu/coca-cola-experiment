@@ -237,14 +237,14 @@ export function CocaColaCan({
           ref={bodyMaterialRef}
           map={activeLabelMap}
           color="#FFFFFF"
-          metalness={0.26}
-          roughness={0.22}
+          metalness={0.16}
+          roughness={0.21}
           clearcoat={1.0}
           clearcoatRoughness={frosted ? 0.24 : 0.08}
           clearcoatRoughnessMap={
             frosted ? proceduralTextures.frostRoughness : null
           }
-          envMapIntensity={0.95}
+          envMapIntensity={0.9}
         />
       </mesh>
 
@@ -256,24 +256,24 @@ export function CocaColaCan({
         receiveShadow
       >
         <meshStandardMaterial
-          color="#F0F3F6"
-          metalness={0.93}
+          color="#F3F5F8"
+          metalness={0.9}
           roughness={1.0}
           roughnessMap={proceduralTextures.brushedRoughness}
           vertexColors
-          envMapIntensity={1.15}
+          envMapIntensity={1.05}
         />
       </mesh>
 
       {/* Recessed 202 top lid with concentric countersink beads */}
       <mesh geometry={geometries.lid} dispose={null} receiveShadow>
         <meshStandardMaterial
-          color="#EDF0F4"
-          metalness={0.93}
+          color="#F3F5F8"
+          metalness={0.9}
           roughness={1.0}
           roughnessMap={proceduralTextures.brushedRoughness}
           vertexColors
-          envMapIntensity={1.15}
+          envMapIntensity={1.05}
         />
       </mesh>
 
@@ -299,11 +299,11 @@ export function CocaColaCan({
         castShadow
       >
         <meshStandardMaterial
-          color="#F0F3F6"
-          metalness={0.93}
+          color="#F3F5F8"
+          metalness={0.9}
           roughness={1.0}
           roughnessMap={proceduralTextures.brushedRoughness}
-          envMapIntensity={1.15}
+          envMapIntensity={1.05}
         />
       </mesh>
 
@@ -314,10 +314,10 @@ export function CocaColaCan({
         dispose={null}
       >
         <meshStandardMaterial
-          color="#E2E6EC"
-          metalness={0.93}
+          color="#E8ECF2"
+          metalness={0.9}
           roughness={0.22}
-          envMapIntensity={1.1}
+          envMapIntensity={1.05}
         />
       </mesh>
 

@@ -24,7 +24,7 @@ export function ZeroSugarAct({
       id="zero-sugar"
       data-surface="dark"
       aria-labelledby="zero-sugar-heading"
-      className="relative w-full bg-[#0B0B0D] text-white"
+      className="relative w-full bg-[#0B0B0D] text-white md:bg-[radial-gradient(circle_at_74%_48%,rgba(255,84,90,0.14)_0%,rgba(255,255,255,0.04)_28%,transparent_54%),linear-gradient(180deg,#0B0B0D_0%,#0B0B0D_100%)]"
     >
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-[44dvh] sm:px-6 md:py-28 lg:px-8 lg:py-36">
         <div className="relative z-30 w-full rounded-lg bg-[#0B0B0D] p-5 sm:p-7 md:w-[48%] md:rounded-none md:border-0 md:bg-transparent md:p-0 lg:w-[46%]">

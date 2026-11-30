@@ -16,7 +16,7 @@ export function HeroAct({ variant, onVariantChange }: HeroActProps) {
       id="hero"
       data-surface="crimson"
       aria-labelledby="hero-heading"
-      className="relative min-h-[100dvh] w-full overflow-x-clip bg-[linear-gradient(180deg,#F40009_0%,#E30009_34%,#C40008_45%,#C40008_100%)] text-white md:bg-[linear-gradient(110deg,#C40008_0%,#C40008_54%,#E30009_78%,#F40009_100%)]"
+      className="relative min-h-[100dvh] w-full overflow-x-clip bg-[linear-gradient(180deg,#F40009_0%,#E30009_34%,#C40008_45%,#C40008_100%)] text-white md:bg-[radial-gradient(circle_at_73%_46%,rgba(255,68,74,0.38)_0%,transparent_46%),linear-gradient(110deg,#C40008_0%,#C40008_54%,#E30009_78%,#F40009_100%)]"
     >
       <div className="mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-end px-4 pb-24 pt-[44dvh] sm:px-6 md:justify-center md:pb-28 md:pt-28 lg:px-8">
         <div className="relative z-30 w-full rounded-lg bg-[#C40008] p-5 sm:p-7 md:w-[48%] md:rounded-none md:border-0 md:bg-transparent md:p-0 lg:w-[46%]">

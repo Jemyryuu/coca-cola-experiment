@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { ContactShadows, Environment } from '@react-three/drei';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
 import type { ActId, LightMood } from '@/types/showcase';
 import { getResponsivePose, getViewportTier } from '@/lib/choreography';
@@ -19,97 +19,86 @@ interface MoodLightingPreset {
   keyColor: THREE.Color;
   rimIntensity: number;
   rimColor: THREE.Color;
+  bounceIntensity: number;
+  bounceColor: THREE.Color;
+  domeColor: THREE.Color;
+  floorColor: THREE.Color;
+  keyScrimColor: THREE.Color;
+  fillColor: THREE.Color;
+  ringColor: THREE.Color;
+  rimKickerColor: THREE.Color;
+}
+
+function hdrColor(hex: string, intensity: number): THREE.Color {
+  return new THREE.Color(hex).multiplyScalar(intensity);
 }
 
 const MOOD_PRESETS: Record<LightMood, MoodLightingPreset> = {
   crimson: {
     hemiIntensity: 0.36,
-    hemiGroundColor: new THREE.Color('#B8B0A8'),
+    hemiGroundColor: new THREE.Color('#C85256'),
     keyIntensity: 0.98,
     keyColor: new THREE.Color('#FFFFFF'),
-    rimIntensity: 0.48,
+    rimIntensity: 0.5,
     rimColor: new THREE.Color('#FFE8E8'),
+    bounceIntensity: 0.55,
+    bounceColor: new THREE.Color('#FF3B42'),
+    domeColor: hdrColor('#8F0B12', 1.0),
+    floorColor: hdrColor('#E62028', 1.25),
+    keyScrimColor: hdrColor('#FFFBF4', 1.95),
+    fillColor: hdrColor('#FFCCC8', 1.1),
+    ringColor: hdrColor('#FFFFFF', 1.7),
+    rimKickerColor: hdrColor('#FFDFDF', 1.35),
   },
   paper: {
-    hemiIntensity: 0.4,
-    hemiGroundColor: new THREE.Color('#C4BCB4'),
+    hemiIntensity: 0.42,
+    hemiGroundColor: new THREE.Color('#EAE2D6'),
     keyIntensity: 0.95,
     keyColor: new THREE.Color('#FFFBF5'),
     rimIntensity: 0.44,
-    rimColor: new THREE.Color('#E8F0FA'),
+    rimColor: new THREE.Color('#FFFFFF'),
+    bounceIntensity: 0.45,
+    bounceColor: new THREE.Color('#FAF7F2'),
+    domeColor: hdrColor('#CFC5B8', 1.0),
+    floorColor: hdrColor('#FAF7F2', 1.15),
+    keyScrimColor: hdrColor('#FFFBF4', 1.9),
+    fillColor: hdrColor('#FAF7F2', 1.15),
+    ringColor: hdrColor('#FFFFFF', 1.65),
+    rimKickerColor: hdrColor('#FFFFFF', 1.35),
   },
   obsidian: {
     hemiIntensity: 0.34,
-    hemiGroundColor: new THREE.Color('#9E9892'),
+    hemiGroundColor: new THREE.Color('#3A282C'),
     keyIntensity: 1.06,
     keyColor: new THREE.Color('#FFFFFF'),
-    rimIntensity: 0.68,
-    rimColor: new THREE.Color('#FFB8BC'),
+    rimIntensity: 0.78,
+    rimColor: new THREE.Color('#FF6B70'),
+    bounceIntensity: 0.28,
+    bounceColor: new THREE.Color('#FF4D54'),
+    domeColor: hdrColor('#121216', 1.0),
+    floorColor: hdrColor('#2A1216', 1.15),
+    keyScrimColor: hdrColor('#FFFFFF', 2.05),
+    fillColor: hdrColor('#484A54', 1.25),
+    ringColor: hdrColor('#FFFFFF', 1.75),
+    rimKickerColor: hdrColor('#FF4D54', 1.95),
   },
   studio: {
-    hemiIntensity: 0.4,
-    hemiGroundColor: new THREE.Color('#BEB7B0'),
-    keyIntensity: 0.98,
+    hemiIntensity: 0.42,
+    hemiGroundColor: new THREE.Color('#E6E8EC'),
+    keyIntensity: 0.96,
     keyColor: new THREE.Color('#FFFFFF'),
     rimIntensity: 0.48,
     rimColor: new THREE.Color('#F2F6FC'),
+    bounceIntensity: 0.42,
+    bounceColor: new THREE.Color('#FFFFFF'),
+    domeColor: hdrColor('#DCDCE2', 1.0),
+    floorColor: hdrColor('#FFFFFF', 1.15),
+    keyScrimColor: hdrColor('#FFFDF9', 1.95),
+    fillColor: hdrColor('#FFFFFF', 1.15),
+    ringColor: hdrColor('#FFFFFF', 1.7),
+    rimKickerColor: hdrColor('#F4F7FC', 1.35),
   },
 };
-
-function createStudioCycloramaTexture(): THREE.CanvasTexture {
-  if (typeof document === 'undefined') {
-    const empty = new THREE.CanvasTexture(
-      undefined as unknown as HTMLCanvasElement,
-    );
-    empty.colorSpace = THREE.SRGBColorSpace;
-    return empty;
-  }
-
-  const width = 512;
-  const height = 256;
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d');
-
-  if (ctx) {
-    // Rich dark negative-fill studio dome grading cleanly through mid-charcoal horizon
-    const vGrad = ctx.createLinearGradient(0, 0, 0, height);
-    vGrad.addColorStop(0.0, '#1A1718');
-    vGrad.addColorStop(0.28, '#292526');
-    vGrad.addColorStop(0.5, '#46413F');
-    vGrad.addColorStop(0.72, '#302B2A');
-    vGrad.addColorStop(1.0, '#1E1B1A');
-    ctx.fillStyle = vGrad;
-    ctx.fillRect(0, 0, width, height);
-
-    // Subtle periodic negative-fill flags and studio walls for metallic contrast
-    const cols = 128;
-    const colW = width / cols;
-    for (let i = 0; i < cols; i += 1) {
-      const u = i / cols;
-      const theta = u * Math.PI * 2;
-      const flagShade =
-        Math.sin(2 * theta + 0.4) * 0.5 + Math.cos(3 * theta - 0.8) * 0.5;
-      if (flagShade > 0.1) {
-        const alpha = Math.min(0.32, (flagShade - 0.1) * 0.28);
-        ctx.fillStyle = `rgba(26, 23, 24, ${alpha.toFixed(3)})`;
-        ctx.fillRect(i * colW, 0, colW + 1, height);
-      } else if (flagShade < -0.15) {
-        const alpha = Math.min(0.18, (-flagShade - 0.15) * 0.18);
-        ctx.fillStyle = `rgba(116, 110, 106, ${alpha.toFixed(3)})`;
-        ctx.fillRect(i * colW, height * 0.18, colW + 1, height * 0.64);
-      }
-    }
-  }
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.ClampToEdgeWrapping;
-  texture.needsUpdate = true;
-  return texture;
-}
 
 function createSoftboxScrimTexture(): THREE.CanvasTexture {
   if (typeof document === 'undefined') {
@@ -247,84 +236,227 @@ function createBounceCardTexture(): THREE.CanvasTexture {
   return texture;
 }
 
-interface FeatheredSoftboxProps {
-  map: THREE.Texture;
-  color: string;
-  intensity: number;
-  position: [number, number, number];
-  scale: [number, number, number];
-  rotation?: [number, number, number];
+interface EnvRigChannel {
+  material: THREE.MeshBasicMaterial;
+  lastBaked: THREE.Color;
+  getTarget: (preset: MoodLightingPreset) => THREE.Color;
 }
 
-function FeatheredSoftbox({
-  map,
-  color,
-  intensity,
-  position,
-  scale,
-  rotation,
-}: FeatheredSoftboxProps) {
-  const meshRef = useRef<THREE.Mesh>(null);
-  const hdrColor = useMemo(
-    () => new THREE.Color(color).multiplyScalar(intensity),
-    [color, intensity],
-  );
+interface ProceduralEnvRig {
+  envScene: THREE.Scene;
+  cubeRT: THREE.WebGLCubeRenderTarget;
+  cubeCamera: THREE.CubeCamera;
+  channels: EnvRigChannel[];
+  dispose: () => void;
+}
 
-  useLayoutEffect(() => {
-    const mesh = meshRef.current;
-    if (!mesh || rotation) return;
+const ENV_CHANNEL_THRESHOLD = 0.008;
+
+function resolveActiveMood(
+  width: number,
+  activeActProp?: ActId,
+): LightMood {
+  if (
+    scrollStore.activePreset !== null ||
+    scrollStore.activeAct === 'studio-lab' ||
+    activeActProp === 'studio-lab'
+  ) {
+    return 'studio';
+  }
+  const tier = getViewportTier(width);
+  return getResponsivePose(scrollStore.progress, tier).lightMood;
+}
+
+function createProceduralEnvRig(initialMood: LightMood): ProceduralEnvRig {
+  const initialPreset = MOOD_PRESETS[initialMood];
+  const envScene = new THREE.Scene();
+
+  const cubeRT = new THREE.WebGLCubeRenderTarget(128, {
+    type: THREE.HalfFloatType,
+    generateMipmaps: true,
+    minFilter: THREE.LinearMipmapLinearFilter,
+  });
+  const cubeCamera = new THREE.CubeCamera(0.1, 100, cubeRT);
+
+  const softboxTex = createSoftboxScrimTexture();
+  const ringSilkTex = createRingSilkTexture();
+  const bounceCardTex = createBounceCardTexture();
+
+  const domeGeo = new THREE.SphereGeometry(28, 32, 24);
+  const planeGeo = new THREE.PlaneGeometry(1, 1);
+
+  const domeMat = new THREE.MeshBasicMaterial({
+    color: initialPreset.domeColor.clone(),
+    side: THREE.BackSide,
+    toneMapped: false,
+  });
+  const domeMesh = new THREE.Mesh(domeGeo, domeMat);
+  envScene.add(domeMesh);
+
+  const makeCard = (
+    map: THREE.Texture,
+    initialColor: THREE.Color,
+    position: [number, number, number],
+    scale: [number, number],
+  ): THREE.MeshBasicMaterial => {
+    const mat = new THREE.MeshBasicMaterial({
+      map,
+      color: initialColor.clone(),
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+      side: THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(planeGeo, mat);
+    mesh.position.set(position[0], position[1], position[2]);
+    mesh.scale.set(scale[0], scale[1], 1);
     mesh.lookAt(0, 0, 0);
-  }, [position, rotation]);
+    envScene.add(mesh);
+    return mat;
+  };
 
-  return (
-    <mesh
-      ref={meshRef}
-      position={position}
-      rotation={rotation}
-      scale={scale}
-    >
-      <planeGeometry args={[1, 1]} />
-      <meshBasicMaterial
-        map={map}
-        color={hdrColor}
-        transparent
-        depthWrite={false}
-        toneMapped={false}
-        side={THREE.DoubleSide}
-      />
-    </mesh>
+  // Feathered studio bounce & scrim rig synced dynamically to active chapter mood
+  const floorMat = makeCard(
+    bounceCardTex,
+    initialPreset.floorColor,
+    [0, -5.2, 1.0],
+    [14, 14],
   );
+  const keyScrimMat = makeCard(
+    softboxTex,
+    initialPreset.keyScrimColor,
+    [4.2, 1.5, 4.4],
+    [4.2, 9.5],
+  );
+  const fillMat = makeCard(
+    softboxTex,
+    initialPreset.fillColor,
+    [-4.8, 1.0, 3.0],
+    [5.2, 8.5],
+  );
+  const ringMat = makeCard(
+    ringSilkTex,
+    initialPreset.ringColor,
+    [0, 5.8, 1.0],
+    [7.2, 7.2],
+  );
+  const rimKickerMat = makeCard(
+    softboxTex,
+    initialPreset.rimKickerColor,
+    [-3.0, 2.0, -5.2],
+    [4.2, 8.5],
+  );
+
+  const channels: EnvRigChannel[] = [
+    {
+      material: domeMat,
+      lastBaked: domeMat.color.clone(),
+      getTarget: (p) => p.domeColor,
+    },
+    {
+      material: floorMat,
+      lastBaked: floorMat.color.clone(),
+      getTarget: (p) => p.floorColor,
+    },
+    {
+      material: keyScrimMat,
+      lastBaked: keyScrimMat.color.clone(),
+      getTarget: (p) => p.keyScrimColor,
+    },
+    {
+      material: fillMat,
+      lastBaked: fillMat.color.clone(),
+      getTarget: (p) => p.fillColor,
+    },
+    {
+      material: ringMat,
+      lastBaked: ringMat.color.clone(),
+      getTarget: (p) => p.ringColor,
+    },
+    {
+      material: rimKickerMat,
+      lastBaked: rimKickerMat.color.clone(),
+      getTarget: (p) => p.rimKickerColor,
+    },
+  ];
+
+  const dispose = () => {
+    cubeRT.dispose();
+    domeGeo.dispose();
+    planeGeo.dispose();
+    domeMat.dispose();
+    floorMat.dispose();
+    keyScrimMat.dispose();
+    fillMat.dispose();
+    ringMat.dispose();
+    rimKickerMat.dispose();
+    softboxTex.dispose();
+    ringSilkTex.dispose();
+    bounceCardTex.dispose();
+  };
+
+  return { envScene, cubeRT, cubeCamera, channels, dispose };
+}
+
+function bakeCubeEnvironment(
+  gl: THREE.WebGLRenderer,
+  rig: ProceduralEnvRig,
+): void {
+  const prevAutoClear = gl.autoClear;
+  gl.autoClear = true;
+  rig.cubeCamera.update(gl, rig.envScene);
+  gl.autoClear = prevAutoClear;
+
+  // Force WebGLCubeUVMaps to regenerate PMREM mipmaps for updated cube faces
+  rig.cubeRT.texture.pmremVersion += 1;
+
+  for (const channel of rig.channels) {
+    channel.lastBaked.copy(channel.material.color);
+  }
+}
+
+function attachCubeEnvironment(
+  targetScene: THREE.Scene,
+  gl: THREE.WebGLRenderer,
+  rig: ProceduralEnvRig,
+): THREE.Texture | null {
+  const prevEnvironment = targetScene.environment;
+  bakeCubeEnvironment(gl, rig);
+  targetScene.environment = rig.cubeRT.texture;
+  return prevEnvironment;
 }
 
 export function StudioLighting({ activeAct }: StudioLightingProps) {
   const hemiRef = useRef<THREE.HemisphereLight>(null);
   const keyLightRef = useRef<THREE.DirectionalLight>(null);
   const rimLightRef = useRef<THREE.DirectionalLight>(null);
+  const bounceLightRef = useRef<THREE.DirectionalLight>(null);
+  const envRigRef = useRef<ProceduralEnvRig | null>(null);
+  const activeActRef = useRef<ActId | undefined>(activeAct);
 
-  const envTextures = useMemo(() => {
-    return {
-      cyclorama: createStudioCycloramaTexture(),
-      softbox: createSoftboxScrimTexture(),
-      ringSilk: createRingSilkTexture(),
-      bounceCard: createBounceCardTexture(),
-    };
-  }, []);
+  const getThree = useThree((state) => state.get);
 
   useEffect(() => {
+    activeActRef.current = activeAct;
+  }, [activeAct]);
+
+  useLayoutEffect(() => {
+    const { gl, scene, size } = getThree();
+    const initialMood = resolveActiveMood(size.width, activeActRef.current);
+    const rig = createProceduralEnvRig(initialMood);
+    envRigRef.current = rig;
+
+    const prevEnvironment = attachCubeEnvironment(scene, gl, rig);
+
     return () => {
-      envTextures.cyclorama.dispose();
-      envTextures.softbox.dispose();
-      envTextures.ringSilk.dispose();
-      envTextures.bounceCard.dispose();
+      scene.environment = prevEnvironment;
+      envRigRef.current = null;
+      rig.dispose();
     };
-  }, [envTextures]);
+  }, [getThree]);
 
   useFrame((state, delta) => {
-    const tier = getViewportTier(state.size.width);
-    const mood: LightMood =
-      scrollStore.activePreset !== null
-        ? 'studio'
-        : getResponsivePose(scrollStore.progress, tier).lightMood;
+    const mood = resolveActiveMood(state.size.width, activeActRef.current);
     const preset = MOOD_PRESETS[mood];
     const alpha = 1 - Math.exp(-6 * Math.min(delta, 0.05));
 
@@ -354,80 +486,50 @@ export function StudioLighting({ activeAct }: StudioLightingProps) {
       );
       rimLightRef.current.color.lerp(preset.rimColor, alpha);
     }
+
+    if (bounceLightRef.current) {
+      bounceLightRef.current.intensity = THREE.MathUtils.lerp(
+        bounceLightRef.current.intensity,
+        preset.bounceIntensity,
+        alpha,
+      );
+      bounceLightRef.current.color.lerp(preset.bounceColor, alpha);
+    }
+
+    const rig = envRigRef.current;
+    if (!rig) return;
+
+    let needsRebake = false;
+    for (const channel of rig.channels) {
+      const target = channel.getTarget(preset);
+      const current = channel.material.color;
+      current.lerp(target, alpha);
+
+      if (
+        Math.abs(current.r - target.r) < 0.001 &&
+        Math.abs(current.g - target.g) < 0.001 &&
+        Math.abs(current.b - target.b) < 0.001
+      ) {
+        current.copy(target);
+      }
+
+      if (
+        Math.abs(current.r - channel.lastBaked.r) > ENV_CHANNEL_THRESHOLD ||
+        Math.abs(current.g - channel.lastBaked.g) > ENV_CHANNEL_THRESHOLD ||
+        Math.abs(current.b - channel.lastBaked.b) > ENV_CHANNEL_THRESHOLD
+      ) {
+        needsRebake = true;
+      }
+    }
+
+    if (needsRebake) {
+      bakeCubeEnvironment(state.gl, rig);
+    }
   });
 
   return (
     <>
-      {/* Commercial beverage studio rig: negative-fill dome + feathered scrim softboxes */}
-      <Environment resolution={256} frames={1}>
-        {/* Cyclorama gradient dome: deep shadow negative-fill grading smoothly through warm charcoal horizon */}
-        <mesh scale={28}>
-          <sphereGeometry args={[1, 48, 32]} />
-          <meshBasicMaterial
-            map={envTextures.cyclorama}
-            side={THREE.BackSide}
-            toneMapped={false}
-          />
-        </mesh>
-
-        {/* Primary feathered vertical key scrim creating creamy specular roll across shoulder & lacquer */}
-        <FeatheredSoftbox
-          map={envTextures.softbox}
-          color="#FFFDF9"
-          intensity={2.05}
-          position={[4.6, 1.8, 4.4]}
-          scale={[4.8, 10.5, 1]}
-        />
-
-        {/* Broad feathered warm fill scrim wrapping the left flank softly with zero hard bar edge */}
-        <FeatheredSoftbox
-          map={envTextures.softbox}
-          color="#FFF7F0"
-          intensity={0.82}
-          position={[-5.4, 0.8, 3.2]}
-          scale={[7.5, 10.5, 1]}
-        />
-
-        {/* Subtle cool back-left edge kicker separating the left silhouette */}
-        <FeatheredSoftbox
-          map={envTextures.softbox}
-          color="#EEF4FF"
-          intensity={1.2}
-          position={[-3.6, 2.2, -5.0]}
-          scale={[4.0, 9.0, 1]}
-        />
-
-        {/* Back-right silver rim kicker carving crisp brushed aluminum shoulder contrast */}
-        <FeatheredSoftbox
-          map={envTextures.softbox}
-          color="#F4F7FC"
-          intensity={1.15}
-          position={[3.8, 1.6, -4.6]}
-          scale={[3.8, 8.8, 1]}
-        />
-
-        {/* Overhead soft ring silk illuminating the recessed aluminum lid and pull-tab */}
-        <FeatheredSoftbox
-          map={envTextures.ringSilk}
-          color="#FFFFFF"
-          intensity={1.75}
-          position={[0, 6.0, 0.9]}
-          rotation={[Math.PI / 2, 0, 0]}
-          scale={[7.2, 7.2, 1]}
-        />
-
-        {/* Lower warm-silver bounce card lifting the concave base dome and standing chime */}
-        <FeatheredSoftbox
-          map={envTextures.bounceCard}
-          color="#EAE3DC"
-          intensity={1.15}
-          position={[0, -4.6, 1.2]}
-          rotation={[-Math.PI / 2, 0, 0]}
-          scale={[11.0, 11.0, 1]}
-        />
-      </Environment>
-
-      <hemisphereLight ref={hemiRef} args={['#FFFFFF', '#B8B0A8', 0.36]} />
+      <hemisphereLight ref={hemiRef} args={['#FFFFFF', '#C85256', 0.36]} />
 
       <directionalLight
         ref={keyLightRef}
@@ -442,18 +544,25 @@ export function StudioLighting({ activeAct }: StudioLightingProps) {
       <directionalLight
         ref={rimLightRef}
         position={[-4.2, 2.6, -3.2]}
-        intensity={0.48}
+        intensity={0.5}
+        color="#FFE8E8"
+      />
+
+      <directionalLight
+        ref={bounceLightRef}
+        position={[0.4, -4.5, 2.6]}
+        intensity={0.55}
+        color="#FF3B42"
       />
 
       {activeAct === 'studio-lab' ? (
         <ContactShadows
-          position={[0, -1.55, 0]}
-          opacity={0.32}
-          scale={5.4}
-          blur={2.4}
-          far={3.6}
+          position={[0, -0.87, 0]}
+          opacity={0.2}
+          scale={3.8}
+          blur={2.8}
+          far={2.6}
           resolution={256}
-          frames={1}
           color="#111111"
         />
       ) : null}
