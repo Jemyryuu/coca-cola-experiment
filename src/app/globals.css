@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --color-coke-red: #F40009;
+  --color-crimson-deep: #C40008;
+  --color-crimson-ink: #B80007;
+  --color-paper: #FAF7F2;
+  --color-white: #FFFFFF;
+  --color-obsidian: #0B0B0D;
+  --color-ink: #111111;
+  --color-slate: #4E4943;
+  --color-neutral-600: #525252;
+  --color-silver-ash: #D0CEC9;
+  --color-red-bright: #FF545A;
+}
+
+html {
+  scroll-padding-top: 4.5rem;
+  background-color: var(--color-coke-red);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+[data-surface="dark"] :focus-visible,
+[data-surface="crimson"] :focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
