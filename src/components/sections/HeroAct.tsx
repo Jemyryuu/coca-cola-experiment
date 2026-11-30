@@ -21,7 +21,7 @@ export function HeroAct({ variant, onVariantChange }: HeroActProps) {
       <div className="mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-end px-4 pb-24 pt-[44dvh] sm:px-6 md:justify-center md:pb-28 md:pt-28 lg:px-8">
         <div className="relative z-30 w-full rounded-lg bg-[#C40008] p-5 sm:p-7 md:w-[48%] md:rounded-none md:border-0 md:bg-transparent md:p-0 lg:w-[46%]">
           <p className="font-editorial text-lg italic text-white">
-            Ice-Cold Refreshment · 355 mL
+            {isOriginal ? 'Ice-Cold Refreshment Since 1886' : 'Full Sparkle with Zero Sugar'}
           </p>
 
           <h1
@@ -34,8 +34,8 @@ export function HeroAct({ variant, onVariantChange }: HeroActProps) {
           <div className="mt-6">
             <p className="max-w-[52ch] text-[clamp(1.0625rem,1.2vw,1.25rem)] leading-[1.55] text-white">
               {isOriginal
-                ? 'Ice-cold carbonation, crisp caramel spice, and unmistakable refreshment since 1886.'
-                : 'All the crisp, sparkling Coca-Cola flavor you love, with zero sugar and zero calories.'}
+                ? 'Pop the tab on an ice-cold can for that bright rush of fizz and warm caramel spice people have reached for since 1886.'
+                : 'Craving that sharp Coca-Cola spark without the sugar? Every cold sip brings the same crisp lift at zero calories.'}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -44,7 +44,7 @@ export function HeroAct({ variant, onVariantChange }: HeroActProps) {
                 onClick={() => scrollToSection('#studio-lab')}
                 className="inline-flex min-h-[44px] items-center justify-center rounded-lg border-2 border-[#111111] bg-[#111111] px-5 py-2.5 text-base font-semibold text-white transition-colors duration-150 hover:bg-[#0B0B0D] touch-manipulation"
               >
-                Spin in 360
+                See It in 360
               </button>
 
               <button
@@ -52,12 +52,12 @@ export function HeroAct({ variant, onVariantChange }: HeroActProps) {
                 onClick={() => onVariantChange(isOriginal ? 'zero' : 'original')}
                 className="inline-flex min-h-[44px] items-center justify-center rounded-lg border-2 border-white bg-white px-5 py-2.5 text-base font-semibold text-[#111111] transition-colors duration-150 hover:bg-[#FAF7F2] touch-manipulation"
               >
-                {isOriginal ? 'Try Zero Sugar' : 'Try Original Taste'}
+                {isOriginal ? 'Taste Zero Sugar' : 'Taste Original'}
               </button>
             </div>
 
             <p className="mt-6 text-sm font-medium text-white/95">
-              Scroll to taste the story.
+              Scroll down for the chilled pour.
             </p>
           </div>
         </div>

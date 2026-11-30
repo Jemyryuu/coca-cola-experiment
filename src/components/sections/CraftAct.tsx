@@ -5,15 +5,15 @@ import { HERITAGE_MILESTONES } from '@/lib/brandData';
 const TASTING_STRIP = [
   {
     value: '1886',
-    label: 'Born in Atlanta',
+    label: 'First Poured in Atlanta',
   },
   {
     value: '355 mL',
-    label: 'Classic Chilled Can',
+    label: 'Ice-Cold Classic Pour',
   },
   {
-    value: '140 kcal / 0 kcal',
-    label: 'Original or Zero',
+    value: '140 or 0 kcal',
+    label: 'Original or Zero Sugar',
   },
   {
     value: '34 mg',
@@ -32,20 +32,20 @@ export function CraftAct() {
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-[44dvh] sm:px-6 md:py-28 lg:px-8 lg:py-36">
         <div className="relative z-30 w-full rounded-lg bg-[#FAF7F2] p-5 sm:p-7 md:ml-auto md:w-[48%] md:rounded-none md:border-0 md:bg-transparent md:p-0 lg:w-[46%]">
           <p className="font-display text-xs font-bold tracking-[0.14em] text-[#B80007] uppercase">
-            THE TASTE
+            POUR IT COLD
           </p>
 
           <h2
             id="craft-heading"
             className="mt-3 font-display text-[clamp(2.25rem,4.8vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.025em] text-[#111111] text-balance"
           >
-            Crisp. Sparkling. Unmistakable Since 1886.
+            One Crack of the Tab Changes the Room.
           </h2>
 
           <p className="mt-5 max-w-[54ch] text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.6] text-[#4E4943]">
-            From the first cold crack of the tab to the last sparkling sip, Coca-Cola turns an
-            everyday pause into pure refreshment. Crafted to be poured ice-cold and recognized
-            anywhere in the world.
+            Chill a can until frost beads down the red lacquer. Pop the tab, catch the crisp sparkle
+            rising to the rim, and taste the caramel-spiced recipe people have gathered around from
+            Atlanta soda fountains in 1886 to backyard tables today.
           </p>
 
           <dl className="mt-8 grid grid-cols-2 border-y-2 border-[#111111]">
@@ -68,7 +68,7 @@ export function CraftAct() {
 
           <div className="mt-10">
             <h3 className="font-display text-base font-bold text-[#111111]">
-              An Icon Through the Decades
+              Moments That Made the Icon
             </h3>
 
             <ol className="mt-3 divide-y divide-[#111111]/20 border-y border-[#111111]/20">

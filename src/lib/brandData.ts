@@ -30,23 +30,23 @@ export const HERITAGE_MILESTONES: HeritageMilestone[] = [
   {
     year: '1886',
     location: 'Atlanta, Georgia',
-    title: 'The First Glass',
+    title: 'Poured at Jacobs Pharmacy',
     detail:
-      'Dr. John Pemberton crafted the original caramel-spiced syrup at Jacobs Pharmacy, while Frank Mason Robinson hand-lettered the flowing script that became a global icon.',
+      'Pharmacist Dr. John Pemberton mixed a bold caramel-spiced syrup for soda fountain guests, while Frank Mason Robinson brushed the flowing script you can spot across any room.',
   },
   {
     year: '1915',
     location: 'Terre Haute, Indiana',
-    title: 'The Unmistakable Curve',
+    title: 'A Bottle Known by Touch',
     detail:
-      'Root Glass Company shaped the contour bottle to be recognized by touch in the dark, inspiring the curves that still define every bottle and can.',
+      'Root Glass Company sculpted the fluted contour silhouette so anyone reaching into an ice chest could recognize a Coca-Cola before even seeing the label.',
   },
   {
     year: '1969',
-    location: 'Worldwide',
-    title: 'The Dynamic Ribbon',
+    location: 'Global Campaign',
+    title: 'The White Wave Arrives',
     detail:
-      'A sweeping graphic wave drawn straight from the contour silhouette, uniting ice-cold Coca-Cola cans, glassware, and signage across the world.',
+      'A sweeping ribbon drawn straight from the contour curve tied icy bottles, street billboards, and bright red cans together around the world.',
   },
 ];
 
@@ -54,7 +54,7 @@ export const CAMERA_PRESETS: CameraPreset[] = [
   {
     id: 'front',
     label: 'Front Label',
-    description: 'Classic front view featuring the signature script and Dynamic Ribbon.',
+    description: 'Square-on view of the bright Coca-Cola script and sweeping Dynamic Ribbon.',
     rotation: [0.04, 0, 0],
     elevation: 0.04,
     scale: 0.76,
@@ -62,7 +62,7 @@ export const CAMERA_PRESETS: CameraPreset[] = [
   {
     id: 'crown',
     label: 'Chilled Top',
-    description: 'Overhead angle highlighting the crisp stay-on tab and brushed rim.',
+    description: 'Right over the brushed silver rim and tab where the ice-cold fizz starts.',
     rotation: [0.95, 0.45, 0],
     elevation: 0.08,
     scale: 0.78,
@@ -70,7 +70,7 @@ export const CAMERA_PRESETS: CameraPreset[] = [
   {
     id: 'ribbon',
     label: 'Dynamic Ribbon',
-    description: 'Three-quarter sweep across the iconic wave and chilled condensation.',
+    description: 'Three-quarter turn catching studio highlights across the wave and cold droplets.',
     rotation: [-0.08, 1.35, -0.1],
     elevation: 0.0,
     scale: 0.76,
@@ -78,7 +78,7 @@ export const CAMERA_PRESETS: CameraPreset[] = [
   {
     id: 'profile',
     label: 'Full Silhouette',
-    description: 'Clean side angle showcasing the full 355 mL profile.',
+    description: 'Full upright view of the classic 355 mL can ready to crack open.',
     rotation: [0.02, Math.PI, 0.08],
     elevation: 0.0,
     scale: 0.74,

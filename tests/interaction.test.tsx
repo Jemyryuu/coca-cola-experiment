@@ -68,7 +68,7 @@ describe('Coca-Cola 3D showcase interactions', () => {
     expect(closingSection).toHaveTextContent('Active Variant: Coca-Cola Zero Sugar');
 
     const heroSwitchButton = screen.getByRole('button', {
-      name: 'Try Original Taste',
+      name: 'Taste Original',
     });
     await user.click(heroSwitchButton);
 

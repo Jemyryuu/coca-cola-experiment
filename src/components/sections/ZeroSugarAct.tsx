@@ -36,15 +36,16 @@ export function ZeroSugarAct({
             id="zero-sugar-heading"
             className="mt-3 font-display text-[clamp(2.25rem,4.8vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.025em] text-white text-balance"
           >
-            Same Icon.{' '}
+            All the Sparkle.{' '}
             <span className="font-editorial italic font-normal text-[#FF545A]">
               Zero Sugar.
             </span>
           </h2>
 
           <p className="mt-5 max-w-[54ch] text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.6] text-[#D0CEC9]">
-            Bold dark collar, crisp sparkling bite, zero calories. Switch the can live to compare
-            Coca-Cola Original Taste and Coca-Cola Zero Sugar side by side.
+            Crowned with a bold black band, Coca-Cola Zero Sugar brings that crisp caramel bite
+            without a single gram of sugar or calorie. Flip the can right here to compare both
+            pours side by side.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">

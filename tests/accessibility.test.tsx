@@ -64,7 +64,7 @@ describe('Coca-Cola 3D showcase accessibility and resilience', () => {
     expect(menuButton).toHaveAttribute('aria-expanded', 'true');
     const drawer = document.getElementById('mobile-nav-drawer');
     expect(drawer).not.toBeNull();
-    expect(within(drawer!).getByText('Navigate Chapters')).toBeInTheDocument();
+    expect(within(drawer!).getByText('Sections')).toBeInTheDocument();
 
     await user.keyboard('{Escape}');
 

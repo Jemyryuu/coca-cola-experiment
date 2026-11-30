@@ -141,7 +141,6 @@ export function SiteHeader({
           className="inline-flex min-h-[44px] shrink-0 items-center px-1 font-display text-base font-extrabold tracking-tight touch-manipulation sm:text-lg"
         >
           <span translate="no">Coca-Cola</span>
-          <span className="ml-1.5 font-normal opacity-90">355</span>
         </button>
 
         <nav
@@ -214,7 +213,7 @@ export function SiteHeader({
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-4">
             <div className="flex items-center justify-between gap-2 border-b border-current/20 pb-2">
-              <span className="text-sm font-semibold">Navigate Chapters</span>
+              <span className="text-sm font-semibold">Sections</span>
               <button
                 type="button"
                 onClick={handleCloseDrawer}
@@ -245,7 +244,7 @@ export function SiteHeader({
             </nav>
 
             <div className="border-t border-current/20 pt-3 sm:hidden">
-              <p className="mb-2 text-sm font-semibold">Can Variant</p>
+              <p className="mb-2 text-sm font-semibold">Choose Your Pour</p>
               <div
                 role="group"
                 aria-label="Select Coca-Cola variant"
