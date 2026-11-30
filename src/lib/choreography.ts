@@ -1,0 +1,149 @@
+import type { ActId, CanPose, ViewportTier } from '@/types/showcase';
+
+export interface ActKeyframe extends CanPose {
+  progress: number;
+  act: ActId;
+}
+
+export const ACT_KEYFRAMES: readonly ActKeyframe[] = [
+  {
+    progress: 0.0,
+    act: 'hero',
+    position: [1.35, -0.05, 0],
+    rotation: [0.08, -0.35, -0.14],
+    scale: 1.08,
+    lightMood: 'crimson',
+  },
+  {
+    progress: 0.28,
+    act: 'craft',
+    position: [-1.55, 0.05, 0.15],
+    rotation: [0.58, 2.35, 0.18],
+    scale: 1.12,
+    lightMood: 'paper',
+  },
+  {
+    progress: 0.55,
+    act: 'zero-sugar',
+    position: [1.55, -0.02, 0.1],
+    rotation: [-0.12, 4.45, -0.16],
+    scale: 1.1,
+    lightMood: 'obsidian',
+  },
+  {
+    progress: 0.8,
+    act: 'studio-lab',
+    position: [0.0, 0.08, 0.45],
+    rotation: [0.05, 6.28, 0.0],
+    scale: 1.18,
+    lightMood: 'studio',
+  },
+  {
+    progress: 1.0,
+    act: 'closing',
+    position: [1.25, 0.0, 0.0],
+    rotation: [0.1, 7.55, -0.1],
+    scale: 1.04,
+    lightMood: 'crimson',
+  },
+] as const;
+
+function clampUnit(value: number): number {
+  if (!Number.isFinite(value)) {
+    return 0;
+  }
+  return Math.min(1, Math.max(0, value));
+}
+
+function lerp(start: number, end: number, t: number): number {
+  return start + (end - start) * t;
+}
+
+function smoothstep(t: number): number {
+  return t * t * (3 - 2 * t);
+}
+
+export function getViewportTier(width: number): ViewportTier {
+  if (width < 640) {
+    return 'mobile';
+  }
+  if (width < 1024) {
+    return 'tablet';
+  }
+  return 'desktop';
+}
+
+export function getResponsivePose(progress: number, tier: ViewportTier): CanPose {
+  const clamped = clampUnit(progress);
+
+  let prev = ACT_KEYFRAMES[0];
+  let next = ACT_KEYFRAMES[ACT_KEYFRAMES.length - 1];
+
+  if (clamped <= ACT_KEYFRAMES[0].progress) {
+    prev = ACT_KEYFRAMES[0];
+    next = ACT_KEYFRAMES[0];
+  } else if (clamped >= ACT_KEYFRAMES[ACT_KEYFRAMES.length - 1].progress) {
+    const last = ACT_KEYFRAMES[ACT_KEYFRAMES.length - 1];
+    prev = last;
+    next = last;
+  } else {
+    for (let i = 0; i < ACT_KEYFRAMES.length - 1; i += 1) {
+      const a = ACT_KEYFRAMES[i];
+      const b = ACT_KEYFRAMES[i + 1];
+      if (clamped >= a.progress && clamped <= b.progress) {
+        prev = a;
+        next = b;
+        break;
+      }
+    }
+  }
+
+  const span = next.progress - prev.progress;
+  const rawT = span > 0 ? (clamped - prev.progress) / span : 0;
+  const eased = smoothstep(rawT);
+
+  let posX = lerp(prev.position[0], next.position[0], eased);
+  let posY = lerp(prev.position[1], next.position[1], eased);
+  const posZ = lerp(prev.position[2], next.position[2], eased);
+
+  const rotX = lerp(prev.rotation[0], next.rotation[0], eased);
+  const rotY = lerp(prev.rotation[1], next.rotation[1], eased);
+  const rotZ = lerp(prev.rotation[2], next.rotation[2], eased);
+
+  let scale = lerp(prev.scale, next.scale, eased);
+  const lightMood = eased < 0.5 ? prev.lightMood : next.lightMood;
+
+  if (tier === 'tablet') {
+    posX *= 0.72;
+    scale *= 0.84;
+  } else if (tier === 'mobile') {
+    posX = 0;
+    posY = 0.56;
+    scale *= 0.72;
+  }
+
+  return {
+    position: [posX, posY, posZ],
+    rotation: [rotX, rotY, rotZ],
+    scale,
+    lightMood,
+  };
+}
+
+export function getActiveActForProgress(progress: number): ActId {
+  const clamped = clampUnit(progress);
+
+  if (clamped < 0.14) {
+    return 'hero';
+  }
+  if (clamped < 0.415) {
+    return 'craft';
+  }
+  if (clamped < 0.675) {
+    return 'zero-sugar';
+  }
+  if (clamped < 0.9) {
+    return 'studio-lab';
+  }
+  return 'closing';
+}
