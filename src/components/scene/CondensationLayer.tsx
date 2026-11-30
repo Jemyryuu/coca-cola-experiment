@@ -33,15 +33,16 @@ export function CondensationLayer({
     () =>
       new THREE.MeshPhysicalMaterial({
         color: '#FFFFFF',
-        metalness: 0.04,
-        roughness: 0.06,
+        metalness: 0.05,
+        roughness: 0.02,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.04,
-        transmission: 0.88,
-        thickness: 0.08,
-        ior: 1.33,
+        clearcoatRoughness: 0.02,
+        ior: 1.333,
+        reflectivity: 1.0,
+        envMapIntensity: 1.85,
         transparent: true,
-        opacity: 0.92,
+        opacity: 0.34,
+        depthWrite: false,
       }),
     [],
   );

@@ -9,9 +9,9 @@ export interface ClosingActProps {
 
 const FOOTER_ANCHORS = [
   { label: 'Hero', href: '#hero' },
-  { label: 'Craft', href: '#craft' },
+  { label: 'The Taste', href: '#craft' },
   { label: 'Zero Sugar', href: '#zero-sugar' },
-  { label: '360 Lab', href: '#studio-lab' },
+  { label: '360 View', href: '#studio-lab' },
 ] as const;
 
 export function ClosingAct({ variant }: ClosingActProps) {
@@ -34,31 +34,34 @@ export function ClosingAct({ variant }: ClosingActProps) {
       id="closing"
       data-surface="crimson"
       aria-labelledby="closing-heading"
-      className="relative min-h-[calc(100dvh-3.5rem)] w-full bg-[linear-gradient(180deg,#F40009_0%,#C40008_48%,#C40008_100%)] text-white"
+      className="relative min-h-[calc(100dvh-4.25rem)] w-full bg-[linear-gradient(180deg,#F40009_0%,#E30009_34%,#C40008_46%,#C40008_100%)] text-white md:bg-[linear-gradient(180deg,transparent_0%,transparent_72%,#C40008_88%,#C40008_100%),linear-gradient(110deg,#C40008_0%,#C40008_54%,#E30009_78%,#F40009_100%)]"
     >
-      <div className="mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-7xl flex-col justify-end px-4 pb-5 pt-[42dvh] sm:px-6 sm:pb-8 md:justify-between md:pb-10 md:pt-24 lg:px-8 lg:pt-28">
-        <div className="relative z-30 w-full rounded-lg bg-[#C40008] p-4 sm:p-6 md:w-[50%] md:bg-transparent md:p-0 lg:w-[52%]">
+      <div className="mx-auto flex min-h-[calc(100dvh-4.25rem)] max-w-7xl flex-col justify-end px-4 pb-5 pt-[42dvh] sm:px-6 sm:pb-8 md:justify-between md:pb-10 md:pt-28 lg:px-8 lg:pt-32">
+        <div className="relative z-30 w-full rounded-lg bg-[#C40008] p-4 sm:p-6 md:w-[48%] md:rounded-none md:border-0 md:bg-transparent md:p-0 lg:w-[46%]">
+          <p className="font-display text-xs font-bold tracking-[0.14em] text-white/95 uppercase">
+            POUR IT ICE-COLD
+          </p>
+
           <h2
             id="closing-heading"
-            className="font-display text-[clamp(1.75rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.025em] text-white text-balance"
+            className="mt-3 font-display text-[clamp(2rem,4.8vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.025em] text-white text-balance"
           >
-            355 Milliliters of Industrial Craft.
+            Crack Open Something Iconic.
           </h2>
 
-          <div className="mt-3 rounded-lg border border-white/25 bg-[#C40008] p-3.5 sm:mt-6 sm:p-6">
-            <p className="max-w-[56ch] text-sm leading-[1.55] text-white sm:text-[clamp(1rem,1.1vw,1.125rem)] sm:leading-[1.6]">
-              {isOriginal
-                ? 'Currently viewing Coca-Cola Original Taste in lacquer red with the 1969 white Dynamic Ribbon. Reopen the 360 Studio Lab to inspect the rim up close, or jump back to the opening frame.'
-                : 'Currently viewing Coca-Cola Zero Sugar with its matte obsidian Dynamic Ribbon and 0 kcal profile. Reopen the 360 Studio Lab to inspect the finish up close, or jump back to the opening frame.'}
+          <div className="mt-4 sm:mt-6">
+            <p className="max-w-[52ch] text-sm leading-[1.55] text-white sm:text-[clamp(1.0625rem,1.2vw,1.25rem)] sm:leading-[1.55]">
+              Whether you reach for Original Taste or Zero Sugar, every 355 mL can delivers crisp,
+              sparkling refreshment.
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
               <button
                 type="button"
                 onClick={() => scrollToSection('#studio-lab')}
                 className="inline-flex min-h-[44px] items-center justify-center rounded-lg border-2 border-[#111111] bg-[#111111] px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#0B0B0D] touch-manipulation sm:px-5 sm:py-2.5 sm:text-base"
               >
-                Inspect in 360 Lab
+                Spin in 360
               </button>
 
               <button
@@ -72,7 +75,7 @@ export function ClosingAct({ variant }: ClosingActProps) {
           </div>
         </div>
 
-        <footer className="relative z-30 mt-4 border-t border-white/30 bg-[#C40008] pt-3 sm:mt-16 sm:pt-6">
+        <footer className="relative z-30 mt-4 border-t border-white/30 bg-[#C40008] pt-3 sm:mt-16 sm:pt-6 md:bg-transparent">
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
             <nav aria-label="Footer sections" className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               {FOOTER_ANCHORS.map((link) => (

@@ -17,7 +17,7 @@ export interface StudioLabActProps {
 }
 
 const DEFAULT_STUDIO_CAPTION =
-  'Free studio orbit active. Drag the can directly or select a preset angle below.';
+  'Drag the can to spin freely, or choose a camera angle below.';
 
 export function StudioLabAct({
   variant,
@@ -35,21 +35,25 @@ export function StudioLabAct({
       id="studio-lab"
       data-surface="light"
       aria-labelledby="studio-lab-heading"
-      className="relative flex min-h-[calc(100dvh-3.5rem)] w-full flex-col justify-between bg-white text-[#111111]"
+      className="relative flex min-h-[calc(100dvh-4.25rem)] w-full flex-col justify-between bg-white text-[#111111]"
     >
-      <div className="mx-auto flex min-h-[calc(100dvh-3.5rem)] w-full max-w-7xl flex-col justify-between px-4 pb-4 pt-2 sm:px-6 sm:pb-5 sm:pt-3 lg:px-8">
-        <div className="relative z-30 mx-auto max-w-3xl px-2 pb-1 pt-1 text-center">
+      <div className="mx-auto flex min-h-[calc(100dvh-4.25rem)] w-full max-w-7xl flex-col justify-between px-4 pb-4 pt-2 sm:px-6 sm:pb-5 sm:pt-3 lg:px-8">
+        <div className="relative z-30 mx-auto max-w-4xl px-2 pb-1 pt-0.5 text-center">
+          <p className="font-display text-xs font-bold tracking-[0.14em] text-[#B80007] uppercase">
+            360 INTERACTIVE VIEW
+          </p>
+
           <h2
             id="studio-lab-heading"
-            className="font-display text-[clamp(1.625rem,3.4vw,2.75rem)] font-bold leading-[1.04] tracking-[-0.025em] text-[#111111] text-balance"
+            className="mt-0.5 font-display text-[clamp(1.5rem,3vw,2.5rem)] font-bold leading-[1.04] tracking-[-0.025em] text-[#111111] text-balance"
           >
-            360 Studio Inspection.
+            Every Angle, Ice-Cold.
           </h2>
 
-          <p className="mx-auto mt-1 max-w-[64ch] text-xs leading-snug text-[#525252] sm:text-sm">
-            Drag the can directly or choose an angle.{' '}
+          <p className="mx-auto mt-1 text-xs leading-snug text-[#525252] sm:text-sm">
+            Drag the can to spin, choose a view below, or toggle chilled frost.{' '}
             <span className="font-semibold text-[#111111]">
-              Inspecting: <span translate="no">{variantLabel}</span> (355 mL)
+              <span translate="no">{variantLabel}</span> (355 mL)
             </span>
           </p>
         </div>

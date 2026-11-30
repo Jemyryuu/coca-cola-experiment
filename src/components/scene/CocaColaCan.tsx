@@ -157,7 +157,7 @@ export function CocaColaCan({
             : 1.0;
       targetX = 0;
       targetY =
-        (viewportTier === 'mobile' ? 0.3 : 0.06) + activePreset.elevation * 0.4;
+        (viewportTier === 'mobile' ? 0.3 : -0.02) + activePreset.elevation * 0.4;
       targetZ = 0;
       targetRotX = activePreset.rotation[0];
       targetRotY = activePreset.rotation[1];
@@ -213,7 +213,7 @@ export function CocaColaCan({
 
   return (
     <group ref={groupRef} name="coca-cola-355ml-can">
-      {/* Labelled 211 cylindrical wall with high-gloss clearcoat lacquer */}
+      {/* Labelled 211 cylindrical wall with vibrant gloss-lacquered finish */}
       <mesh
         geometry={geometries.body}
         dispose={null}
@@ -223,10 +223,11 @@ export function CocaColaCan({
         <meshPhysicalMaterial
           map={activeLabelMap}
           color="#FFFFFF"
-          metalness={0.32}
-          roughness={0.24}
-          clearcoat={1.0}
-          clearcoatRoughness={0.12}
+          metalness={0.22}
+          roughness={0.22}
+          clearcoat={0.95}
+          clearcoatRoughness={0.1}
+          envMapIntensity={0.65}
         />
       </mesh>
 
@@ -238,20 +239,22 @@ export function CocaColaCan({
         receiveShadow
       >
         <meshStandardMaterial
-          color="#DCE0E6"
-          metalness={0.92}
+          color="#D8DCE2"
+          metalness={0.9}
           roughness={1.0}
           roughnessMap={proceduralTextures.brushedRoughness}
+          envMapIntensity={0.95}
         />
       </mesh>
 
       {/* Recessed 202 top lid with concentric countersink beads */}
       <mesh geometry={geometries.lid} dispose={null} receiveShadow>
         <meshStandardMaterial
-          color="#D3D8E0"
-          metalness={0.92}
+          color="#D2D7DF"
+          metalness={0.9}
           roughness={1.0}
           roughnessMap={proceduralTextures.brushedRoughness}
+          envMapIntensity={0.95}
         />
       </mesh>
 
@@ -262,9 +265,10 @@ export function CocaColaCan({
         dispose={null}
       >
         <meshStandardMaterial
-          color="#7A808A"
-          metalness={0.78}
-          roughness={0.42}
+          color="#8D94A0"
+          metalness={0.8}
+          roughness={0.34}
+          envMapIntensity={0.95}
         />
       </mesh>
 
@@ -276,10 +280,11 @@ export function CocaColaCan({
         castShadow
       >
         <meshStandardMaterial
-          color="#E4E8EE"
-          metalness={0.94}
+          color="#E0E4EA"
+          metalness={0.92}
           roughness={1.0}
           roughnessMap={proceduralTextures.brushedRoughness}
+          envMapIntensity={1.0}
         />
       </mesh>
 
@@ -290,9 +295,10 @@ export function CocaColaCan({
         dispose={null}
       >
         <meshStandardMaterial
-          color="#C8CDD5"
-          metalness={0.94}
+          color="#CFD4DC"
+          metalness={0.92}
           roughness={0.22}
+          envMapIntensity={0.95}
         />
       </mesh>
 

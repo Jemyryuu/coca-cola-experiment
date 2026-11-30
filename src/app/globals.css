@@ -15,7 +15,7 @@
 }
 
 html {
-  scroll-padding-top: 3.5rem;
+  scroll-padding-top: 4.25rem;
   background-color: var(--color-coke-red);
   color: var(--color-ink);
   overflow-x: clip;

@@ -37,7 +37,7 @@ export function registerLenis(instance: Lenis | null): void {
   lenisInstance = instance;
 }
 
-const STICKY_HEADER_HEIGHT_PX = 56;
+const STICKY_HEADER_HEIGHT_PX = 68;
 
 export function scrollToSection(selector: string): void {
   if (typeof window === 'undefined' || typeof document === 'undefined') {

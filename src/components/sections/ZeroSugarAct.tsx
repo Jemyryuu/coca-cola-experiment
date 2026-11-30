@@ -26,11 +26,15 @@ export function ZeroSugarAct({
       aria-labelledby="zero-sugar-heading"
       className="relative w-full bg-[#0B0B0D] text-white"
     >
-      <div className="mx-auto max-w-7xl px-4 pb-16 pt-[44dvh] sm:px-6 md:py-24 lg:px-8 lg:py-32">
-        <div className="relative z-30 w-full rounded-lg bg-[#0B0B0D] p-5 sm:p-7 md:w-[50%] md:p-0 lg:w-[48%]">
+      <div className="mx-auto max-w-7xl px-4 pb-16 pt-[44dvh] sm:px-6 md:py-28 lg:px-8 lg:py-36">
+        <div className="relative z-30 w-full rounded-lg bg-[#0B0B0D] p-5 sm:p-7 md:w-[48%] md:rounded-none md:border-0 md:bg-transparent md:p-0 lg:w-[46%]">
+          <p className="font-display text-xs font-bold tracking-[0.14em] text-[#FF545A] uppercase">
+            ZERO SUGAR
+          </p>
+
           <h2
             id="zero-sugar-heading"
-            className="font-display text-[clamp(2.25rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.025em] text-white text-balance"
+            className="mt-3 font-display text-[clamp(2.25rem,4.8vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.025em] text-white text-balance"
           >
             Same Icon.{' '}
             <span className="font-editorial italic font-normal text-[#FF545A]">
@@ -38,9 +42,9 @@ export function ZeroSugarAct({
             </span>
           </h2>
 
-          <p className="mt-5 max-w-[58ch] text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.6] text-[#D0CEC9]">
-            Switch the active can finish to inspect the 2025 obsidian Dynamic Ribbon and compare
-            verified 355 mL (12 fl oz) nutrition values side by side.
+          <p className="mt-5 max-w-[54ch] text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.6] text-[#D0CEC9]">
+            Bold dark collar, crisp sparkling bite, zero calories. Switch the can live to compare
+            Coca-Cola Original Taste and Coca-Cola Zero Sugar side by side.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -94,7 +98,7 @@ export function ZeroSugarAct({
             {`Active formula: ${isOriginal ? 'Coca-Cola Original Taste' : 'Coca-Cola Zero Sugar'}. Chilled condensation ${frosted ? 'on' : 'off'}.`}
           </span>
 
-          <div className="mt-7 overflow-x-auto rounded-lg border border-white/25 bg-[#0B0B0D]">
+          <div className="mt-7 overflow-x-auto border-y border-white/25 bg-transparent">
             <table className="w-full min-w-[290px] border-collapse text-left">
               <caption className="sr-only">
                 Verified 355 mL nutrition facts comparing Coca-Cola Original Taste and Coca-Cola Zero

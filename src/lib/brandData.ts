@@ -30,23 +30,23 @@ export const HERITAGE_MILESTONES: HeritageMilestone[] = [
   {
     year: '1886',
     location: 'Atlanta, Georgia',
-    title: 'Formula and Spencerian Script',
+    title: 'The First Glass',
     detail:
-      'Pharmacist Dr. John Pemberton created the original syrup at Jacobs Pharmacy while bookkeeper Frank Mason Robinson hand-lettered the flowing script wordmark.',
+      'Dr. John Pemberton crafted the original caramel-spiced syrup at Jacobs Pharmacy, while Frank Mason Robinson hand-lettered the flowing script that became a global icon.',
   },
   {
     year: '1915',
     location: 'Terre Haute, Indiana',
-    title: 'The Contour Silhouette',
+    title: 'The Unmistakable Curve',
     detail:
-      'Root Glass Company shaped a fluted vessel designed to be recognized by touch in the dark, establishing the curves that still anchor brand packaging.',
+      'Root Glass Company shaped the contour bottle to be recognized by touch in the dark, inspiring the curves that still define every bottle and can.',
   },
   {
     year: '1969',
-    location: 'Global Visual System',
+    location: 'Worldwide',
     title: 'The Dynamic Ribbon',
     detail:
-      'Introduced as a sweeping graphic wave derived from the contour silhouette, uniting cans, bottles, and signage across global markets.',
+      'A sweeping graphic wave drawn straight from the contour silhouette, uniting ice-cold Coca-Cola cans, glassware, and signage across the world.',
   },
 ];
 
@@ -54,15 +54,15 @@ export const CAMERA_PRESETS: CameraPreset[] = [
   {
     id: 'front',
     label: 'Front Label',
-    description: 'Centered view of the primary wordmark and Dynamic Ribbon.',
+    description: 'Classic front view featuring the signature script and Dynamic Ribbon.',
     rotation: [0.04, 0, 0],
     elevation: 0.04,
     scale: 0.76,
   },
   {
     id: 'crown',
-    label: 'Pull-Tab Crown',
-    description: 'Top-down angle highlighting the 202 necked-in rim and stay-on pull-tab.',
+    label: 'Chilled Top',
+    description: 'Overhead angle highlighting the crisp stay-on tab and brushed rim.',
     rotation: [0.95, 0.45, 0],
     elevation: 0.08,
     scale: 0.78,
@@ -70,15 +70,15 @@ export const CAMERA_PRESETS: CameraPreset[] = [
   {
     id: 'ribbon',
     label: 'Dynamic Ribbon',
-    description: 'Three-quarter sweep across the curved band and variant contrast.',
+    description: 'Three-quarter sweep across the iconic wave and chilled condensation.',
     rotation: [-0.08, 1.35, -0.1],
     elevation: 0.0,
     scale: 0.76,
   },
   {
     id: 'profile',
-    label: 'Rim Profile',
-    description: 'Full side elevation showing the 211 body to 202 tapered shoulder.',
+    label: 'Full Silhouette',
+    description: 'Clean side angle showcasing the full 355 mL profile.',
     rotation: [0.02, Math.PI, 0.08],
     elevation: 0.0,
     scale: 0.74,
@@ -86,9 +86,9 @@ export const CAMERA_PRESETS: CameraPreset[] = [
 ];
 
 export const NAV_LINKS = [
-  { label: 'Craft', href: '#craft' },
+  { label: 'The Taste', href: '#craft' },
   { label: 'Zero Sugar', href: '#zero-sugar' },
-  { label: '360 Lab', href: '#studio-lab' },
+  { label: '360 View', href: '#studio-lab' },
 ] as const;
 
 export const DEFAULT_ASSET_CONFIG: CanAssetConfig = {

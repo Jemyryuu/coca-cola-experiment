@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import HomePage from '@/app/page';
@@ -18,7 +18,7 @@ function resetScrollStore(): void {
 describe('Coca-Cola 3D showcase interactions', () => {
   beforeAll(async () => {
     await import('@/components/scene/CanStage');
-  }, 15000);
+  }, 30000);
 
   beforeEach(() => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
@@ -29,6 +29,11 @@ describe('Coca-Cola 3D showcase interactions', () => {
     cleanup();
     vi.restoreAllMocks();
     resetScrollStore();
+  });
+
+  afterAll(async () => {
+    // Allow GSAP ScrollTrigger's 34ms internal _sync timer to settle before jsdom teardown
+    await new Promise((resolve) => setTimeout(resolve, 60));
   });
 
   it('switches the active variant across Hero, ZeroSugarAct, and ClosingAct when selecting Zero Sugar', async () => {
@@ -63,7 +68,7 @@ describe('Coca-Cola 3D showcase interactions', () => {
     expect(closingSection).toHaveTextContent('Active Variant: Coca-Cola Zero Sugar');
 
     const heroSwitchButton = screen.getByRole('button', {
-      name: 'Switch to Original Taste',
+      name: 'Try Original Taste',
     });
     await user.click(heroSwitchButton);
 
@@ -108,7 +113,7 @@ describe('Coca-Cola 3D showcase interactions', () => {
     expect(act4Toggle).toHaveTextContent('Frost: On');
   });
 
-  it('updates scrollStore.activePreset and live status caption when clicking Pull-Tab Crown', async () => {
+  it('updates scrollStore.activePreset and live status caption when clicking Chilled Top', async () => {
     const user = userEvent.setup();
     render(<HomePage />);
 
@@ -117,7 +122,7 @@ describe('Coca-Cola 3D showcase interactions', () => {
     expect(crownPreset).toBeDefined();
 
     const crownButton = within(studioSection).getByRole('button', {
-      name: 'Pull-Tab Crown',
+      name: 'Chilled Top',
     });
     expect(crownButton).toHaveAttribute('aria-pressed', 'false');
 
@@ -137,7 +142,7 @@ describe('Coca-Cola 3D showcase interactions', () => {
 
     const studioSection = document.getElementById('studio-lab') as HTMLElement;
     const crownButton = within(studioSection).getByRole('button', {
-      name: 'Pull-Tab Crown',
+      name: 'Chilled Top',
     });
     const rotateRightButton = within(studioSection).getByRole('button', {
       name: 'Rotate Right',

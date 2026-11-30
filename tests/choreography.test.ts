@@ -62,8 +62,8 @@ describe('choreography pose interpolation', () => {
     // Quarter of the way from 0.00 to 0.28 is progress = 0.07 (rawT = 0.25).
     // smoothstep(0.25) = 0.0625 * 2.5 = 0.15625
     const pose = getResponsivePose(0.07, 'desktop');
-    const expectedX = 1.35 + (-1.55 - 1.35) * 0.15625;
-    const expectedScale = 1.08 + (1.12 - 1.08) * 0.15625;
+    const expectedX = 1.48 + (-1.48 - 1.48) * 0.15625;
+    const expectedScale = 1.06 + (1.08 - 1.06) * 0.15625;
     expect(pose.position[0]).toBeCloseTo(expectedX, 5);
     expect(pose.scale).toBeCloseTo(expectedScale, 5);
     expect(pose.lightMood).toBe('crimson');
@@ -153,14 +153,14 @@ describe('scrollStore mutators and scrollToSection', () => {
     const section = document.createElement('section');
     section.id = 'craft';
     vi.spyOn(section, 'getBoundingClientRect').mockReturnValue({
-      top: 956,
-      bottom: 1856,
+      top: 968,
+      bottom: 1868,
       left: 0,
       right: 1440,
       width: 1440,
       height: 900,
       x: 0,
-      y: 956,
+      y: 968,
       toJSON: () => ({}),
     });
     document.body.appendChild(section);
@@ -171,19 +171,19 @@ describe('scrollStore mutators and scrollToSection', () => {
     section.remove();
   });
 
-  it('falls back to native window.scrollTo with exact 56px header offset when Lenis is inactive', () => {
+  it('falls back to native window.scrollTo with exact 68px header offset when Lenis is inactive', () => {
     const windowScrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     const section = document.createElement('section');
     section.id = 'studio-lab';
     vi.spyOn(section, 'getBoundingClientRect').mockReturnValue({
-      top: 2456,
+      top: 2468,
       bottom: 3300,
       left: 0,
       right: 1440,
       width: 1440,
-      height: 844,
+      height: 832,
       x: 0,
-      y: 2456,
+      y: 2468,
       toJSON: () => ({}),
     });
     document.body.appendChild(section);
@@ -213,14 +213,14 @@ describe('scrollStore mutators and scrollToSection', () => {
     const section = document.createElement('section');
     section.id = 'zero-sugar';
     vi.spyOn(section, 'getBoundingClientRect').mockReturnValue({
-      top: 1856,
-      bottom: 2756,
+      top: 1868,
+      bottom: 2768,
       left: 0,
       right: 1440,
       width: 1440,
       height: 900,
       x: 0,
-      y: 1856,
+      y: 1868,
       toJSON: () => ({}),
     });
     document.body.appendChild(section);

@@ -13,7 +13,8 @@ export interface StudioLightingProps {
 }
 
 interface MoodLightingPreset {
-  ambientIntensity: number;
+  hemiIntensity: number;
+  hemiGroundColor: THREE.Color;
   keyIntensity: number;
   keyColor: THREE.Color;
   rimIntensity: number;
@@ -22,37 +23,41 @@ interface MoodLightingPreset {
 
 const MOOD_PRESETS: Record<LightMood, MoodLightingPreset> = {
   crimson: {
-    ambientIntensity: 0.52,
-    keyIntensity: 2.45,
+    hemiIntensity: 0.42,
+    hemiGroundColor: new THREE.Color('#B8B0A8'),
+    keyIntensity: 0.95,
     keyColor: new THREE.Color('#FFFFFF'),
-    rimIntensity: 1.75,
+    rimIntensity: 0.5,
     rimColor: new THREE.Color('#FFE8E8'),
   },
   paper: {
-    ambientIntensity: 0.58,
-    keyIntensity: 2.3,
+    hemiIntensity: 0.45,
+    hemiGroundColor: new THREE.Color('#C4BCB4'),
+    keyIntensity: 0.92,
     keyColor: new THREE.Color('#FFFBF5'),
-    rimIntensity: 1.45,
-    rimColor: new THREE.Color('#E8EEF6'),
+    rimIntensity: 0.45,
+    rimColor: new THREE.Color('#E8F0FA'),
   },
   obsidian: {
-    ambientIntensity: 0.36,
-    keyIntensity: 2.65,
+    hemiIntensity: 0.38,
+    hemiGroundColor: new THREE.Color('#A6A09A'),
+    keyIntensity: 1.05,
     keyColor: new THREE.Color('#FFFFFF'),
-    rimIntensity: 2.3,
-    rimColor: new THREE.Color('#FF9EA2'),
+    rimIntensity: 0.72,
+    rimColor: new THREE.Color('#FFB8BC'),
   },
   studio: {
-    ambientIntensity: 0.62,
-    keyIntensity: 2.4,
+    hemiIntensity: 0.46,
+    hemiGroundColor: new THREE.Color('#C0B9B2'),
+    keyIntensity: 0.95,
     keyColor: new THREE.Color('#FFFFFF'),
-    rimIntensity: 1.65,
-    rimColor: new THREE.Color('#F4F6FA'),
+    rimIntensity: 0.5,
+    rimColor: new THREE.Color('#F2F6FC'),
   },
 };
 
 export function StudioLighting({ activeAct }: StudioLightingProps) {
-  const ambientRef = useRef<THREE.AmbientLight>(null);
+  const hemiRef = useRef<THREE.HemisphereLight>(null);
   const keyLightRef = useRef<THREE.DirectionalLight>(null);
   const rimLightRef = useRef<THREE.DirectionalLight>(null);
 
@@ -65,12 +70,13 @@ export function StudioLighting({ activeAct }: StudioLightingProps) {
     const preset = MOOD_PRESETS[mood];
     const alpha = 1 - Math.exp(-6 * Math.min(delta, 0.05));
 
-    if (ambientRef.current) {
-      ambientRef.current.intensity = THREE.MathUtils.lerp(
-        ambientRef.current.intensity,
-        preset.ambientIntensity,
+    if (hemiRef.current) {
+      hemiRef.current.intensity = THREE.MathUtils.lerp(
+        hemiRef.current.intensity,
+        preset.hemiIntensity,
         alpha,
       );
+      hemiRef.current.groundColor.lerp(preset.hemiGroundColor, alpha);
     }
 
     if (keyLightRef.current) {
@@ -94,52 +100,71 @@ export function StudioLighting({ activeAct }: StudioLightingProps) {
 
   return (
     <>
-      {/* 100% procedural studio reflection environment: zero external HDRI URLs */}
+      {/* 100% procedural commercial studio cyclorama environment: balanced metallic silver reflections, zero black voids */}
       <Environment resolution={256} frames={1}>
-        {/* Primary vertical studio softbox strip for clean cylindrical specular highlight */}
+        {/* Neutral studio mid-gray cyclorama dome gives brushed aluminum true metallic body tone while eliminating pitch-black voids */}
+        <mesh scale={28}>
+          <sphereGeometry args={[1, 32, 32]} />
+          <meshBasicMaterial color="#8E8A86" side={THREE.BackSide} />
+        </mesh>
+
+        {/* Primary vertical key softbox creating one clean, appetizing cylindrical specular highlight */}
         <Lightformer
           form="rect"
-          intensity={3.1}
+          intensity={1.65}
           color="#FFFFFF"
-          position={[4.2, 1.0, 3.6]}
+          position={[4.4, 1.4, 4.2]}
           rotation={[0, -Math.PI / 4, 0]}
-          scale={[2.1, 7.6, 1]}
+          scale={[2.6, 8.5, 1]}
         />
-        {/* Crisp cool back-left rim strip separating the 211 silhouette */}
+
+        {/* Soft warm fill card wrapping the opposite flank so red stays vivid without washing out */}
         <Lightformer
           form="rect"
-          intensity={2.4}
-          color="#EEF3FF"
-          position={[-4.6, 1.4, -2.4]}
-          rotation={[0, Math.PI * 0.68, 0]}
-          scale={[1.8, 7.2, 1]}
+          intensity={0.75}
+          color="#FFF6EE"
+          position={[-4.8, 1.0, 3.0]}
+          rotation={[0, Math.PI / 3, 0]}
+          scale={[4.0, 7.5, 1]}
         />
-        {/* Overhead circular softbox illuminating the 202 rim lip and pull-tab */}
+
+        {/* Crisp circular overhead silk ring illuminating the brushed aluminum rim and pull-tab */}
         <Lightformer
           form="ring"
-          intensity={2.1}
+          intensity={1.35}
           color="#FFFFFF"
-          position={[0, 5.4, 1.1]}
+          position={[0, 5.8, 1.0]}
           rotation={[Math.PI / 2, 0, 0]}
-          scale={[4.2, 4.2, 1]}
+          scale={[4.5, 4.5, 1]}
         />
-        {/* Warm archival paper under-fill lifting the concave aluminum base dome */}
+
+        {/* Wide bright floor bounce card lifting the aluminum base chime to clean brushed silver */}
         <Lightformer
           form="rect"
-          intensity={1.15}
-          color="#FAF7F2"
-          position={[0, -3.6, 2.2]}
+          intensity={0.95}
+          color="#EAE4DD"
+          position={[0, -5.2, 1.0]}
           rotation={[-Math.PI / 2, 0, 0]}
-          scale={[6.5, 3.2, 1]}
+          scale={[12, 12, 1]}
+        />
+
+        {/* Subtle cool back-left rim softbox separating the silhouette cleanly */}
+        <Lightformer
+          form="rect"
+          intensity={1.0}
+          color="#F0F5FF"
+          position={[-3.0, 2.0, -5.2]}
+          rotation={[0, Math.PI * 0.82, 0]}
+          scale={[3.0, 7.5, 1]}
         />
       </Environment>
 
-      <ambientLight ref={ambientRef} intensity={0.52} />
+      <hemisphereLight ref={hemiRef} args={['#FFFFFF', '#B8B0A8', 0.42]} />
 
       <directionalLight
         ref={keyLightRef}
-        position={[3.8, 4.6, 4.2]}
-        intensity={2.4}
+        position={[3.8, 4.8, 4.8]}
+        intensity={0.95}
         castShadow
         shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0002}
@@ -148,8 +173,8 @@ export function StudioLighting({ activeAct }: StudioLightingProps) {
 
       <directionalLight
         ref={rimLightRef}
-        position={[-4.2, 2.5, -3.4]}
-        intensity={1.6}
+        position={[-4.2, 2.6, -3.2]}
+        intensity={0.5}
       />
 
       {activeAct === 'studio-lab' ? (

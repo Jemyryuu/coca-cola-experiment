@@ -370,26 +370,26 @@ export function createCanLabelTexture(variant: CanVariant): THREE.CanvasTexture 
   const ctx = canvas.getContext('2d');
 
   if (ctx) {
-    // 1. Official Coca-Cola Red metallic lacquer base with subtle seam depth
+    // 1. Official Coca-Cola Red gloss lacquer base calibrated for ACES Filmic studio exposure
     const baseGradient = ctx.createLinearGradient(0, 0, 0, LABEL_HEIGHT);
-    baseGradient.addColorStop(0.0, '#D40008');
-    baseGradient.addColorStop(0.12, '#F40009');
-    baseGradient.addColorStop(0.5, '#F40009');
-    baseGradient.addColorStop(0.88, '#EA0009');
-    baseGradient.addColorStop(1.0, '#C80008');
+    baseGradient.addColorStop(0.0, '#D80008');
+    baseGradient.addColorStop(0.12, '#E40009');
+    baseGradient.addColorStop(0.5, '#E80009');
+    baseGradient.addColorStop(0.88, '#E00008');
+    baseGradient.addColorStop(1.0, '#D40008');
     ctx.fillStyle = baseGradient;
     ctx.fillRect(0, 0, LABEL_WIDTH, LABEL_HEIGHT);
 
-    // 2. Seamless full-width brushed aluminum micro-grain underneath lacquer
+    // 2. Ultra-fine brushed satin sheen underneath lacquer without darkening the red
     const rand = createSeededRandom(variant === 'zero' ? 2025 : 1886);
-    for (let i = 0; i < 420; i += 1) {
+    for (let i = 0; i < 360; i += 1) {
       const y = rand() * LABEL_HEIGHT;
-      const isLight = rand() > 0.48;
-      const alpha = 0.015 + rand() * 0.032;
+      const isLight = rand() > 0.42;
+      const alpha = 0.012 + rand() * 0.022;
       ctx.fillStyle = isLight
         ? `rgba(255, 255, 255, ${alpha.toFixed(3)})`
-        : `rgba(92, 0, 4, ${alpha.toFixed(3)})`;
-      ctx.fillRect(0, y, LABEL_WIDTH, 1 + rand() * 1.4);
+        : `rgba(185, 0, 7, ${alpha.toFixed(3)})`;
+      ctx.fillRect(0, y, LABEL_WIDTH, 1 + rand() * 1.2);
     }
 
     // 3. Variant-specific architectural collar and footer trim bands

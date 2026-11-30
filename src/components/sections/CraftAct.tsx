@@ -1,23 +1,23 @@
 'use client';
 
-import { CAN_SPECS, HERITAGE_MILESTONES } from '@/lib/brandData';
+import { HERITAGE_MILESTONES } from '@/lib/brandData';
 
-const SPEC_STRIP = [
+const TASTING_STRIP = [
   {
-    value: `${CAN_SPECS.bodyDiameterMm} mm`,
-    label: `Body (${CAN_SPECS.bodyCode})`,
+    value: '1886',
+    label: 'Born in Atlanta',
   },
   {
-    value: `${CAN_SPECS.heightMm} mm`,
-    label: 'Total height',
+    value: '355 mL',
+    label: 'Classic Chilled Can',
   },
   {
-    value: `${CAN_SPECS.endDiameterMm} mm`,
-    label: `Necked-in end (${CAN_SPECS.endCode})`,
+    value: '140 kcal / 0 kcal',
+    label: 'Original or Zero',
   },
   {
-    value: `${CAN_SPECS.volumeMl} mL`,
-    label: `Volume (${CAN_SPECS.volumeFlOz} fl oz)`,
+    value: '34 mg',
+    label: 'Crisp Caffeine Lift',
   },
 ] as const;
 
@@ -29,34 +29,38 @@ export function CraftAct() {
       aria-labelledby="craft-heading"
       className="relative w-full bg-[#FAF7F2] text-[#111111]"
     >
-      <div className="mx-auto max-w-7xl px-4 pb-16 pt-[44dvh] sm:px-6 md:py-24 lg:px-8 lg:py-32">
-        <div className="relative z-30 w-full rounded-lg bg-[#FAF7F2] p-5 sm:p-7 md:ml-auto md:w-[50%] md:p-0 lg:w-[48%]">
-          <h2
-            id="craft-heading"
-            className="font-display text-[clamp(2.25rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.025em] text-[#111111] text-balance"
-          >
-            Engineered in 211 / 202 Aluminum.
-          </h2>
-
-          <p className="mt-5 max-w-[58ch] text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.6] text-[#4E4943]">
-            Can makers specify vessel diameters in inches and sixteenths. A 211 cylinder (66 mm)
-            tapers smoothly into a 202 necked-in top end (53 mm), trimming lid mass while keeping
-            the rolled double seam rigid under carbonation.
+      <div className="mx-auto max-w-7xl px-4 pb-16 pt-[44dvh] sm:px-6 md:py-28 lg:px-8 lg:py-36">
+        <div className="relative z-30 w-full rounded-lg bg-[#FAF7F2] p-5 sm:p-7 md:ml-auto md:w-[48%] md:rounded-none md:border-0 md:bg-transparent md:p-0 lg:w-[46%]">
+          <p className="font-display text-xs font-bold tracking-[0.14em] text-[#B80007] uppercase">
+            THE TASTE
           </p>
 
-          <dl className="mt-8 grid grid-cols-2 border-y-2 border-[#111111] lg:grid-cols-4">
-            {SPEC_STRIP.map((spec, index) => (
+          <h2
+            id="craft-heading"
+            className="mt-3 font-display text-[clamp(2.25rem,4.8vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.025em] text-[#111111] text-balance"
+          >
+            Crisp. Sparkling. Unmistakable Since 1886.
+          </h2>
+
+          <p className="mt-5 max-w-[54ch] text-[clamp(1rem,1.1vw,1.125rem)] leading-[1.6] text-[#4E4943]">
+            From the first cold crack of the tab to the last sparkling sip, Coca-Cola turns an
+            everyday pause into pure refreshment. Crafted to be poured ice-cold and recognized
+            anywhere in the world.
+          </p>
+
+          <dl className="mt-8 grid grid-cols-2 border-y-2 border-[#111111]">
+            {TASTING_STRIP.map((item, index) => (
               <div
-                key={spec.label}
+                key={item.label}
                 className={`py-4 pr-3 ${
-                  index % 2 === 1 ? 'border-l border-[#111111]/20 pl-3 lg:pl-4' : ''
-                } ${index >= 2 ? 'border-t border-[#111111]/20 lg:border-t-0 lg:border-l lg:pl-4' : ''}`}
+                  index % 2 === 1 ? 'border-l border-[#111111]/20 pl-4' : ''
+                } ${index >= 2 ? 'border-t border-[#111111]/20' : ''}`}
               >
                 <dt className="text-xs font-semibold text-[#4E4943] sm:text-sm">
-                  {spec.label}
+                  {item.label}
                 </dt>
-                <dd className="mt-1 font-display text-xl font-extrabold text-[#111111] tabular-nums sm:text-2xl">
-                  {spec.value}
+                <dd className="mt-1 font-display text-lg font-extrabold text-[#111111] tabular-nums sm:text-2xl">
+                  {item.value}
                 </dd>
               </div>
             ))}
@@ -64,7 +68,7 @@ export function CraftAct() {
 
           <div className="mt-10">
             <h3 className="font-display text-base font-bold text-[#111111]">
-              Verified Packaging Heritage
+              An Icon Through the Decades
             </h3>
 
             <ol className="mt-3 divide-y divide-[#111111]/20 border-y border-[#111111]/20">

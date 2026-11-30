@@ -25,9 +25,9 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: 'Coca-Cola 355 mL | 3D Editorial Product Showcase',
+  title: 'Coca-Cola 355 mL | Original Taste & Zero Sugar',
   description:
-    'Interactive 3D scroll showcase exploring the 355 mL Coca-Cola Original Taste and Zero Sugar aluminum can.',
+    'Explore Coca-Cola Original Taste and Zero Sugar in interactive 3D. Ice-cold refreshment since 1886.',
 };
 
 export default function RootLayout({
