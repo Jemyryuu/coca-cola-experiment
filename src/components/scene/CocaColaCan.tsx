@@ -136,7 +136,7 @@ export function CocaColaCan({
     const viewportTier = getViewportTier(state.size.width);
     const reduced = reducedMotionRef.current;
     const activePreset =
-      scrollStore.activePreset !== null
+      scrollStore.activeAct === 'studio-lab' && scrollStore.activePreset !== null
         ? CAMERA_PRESETS.find((p) => p.id === scrollStore.activePreset) ?? null
         : null;
 
@@ -151,14 +151,14 @@ export function CocaColaCan({
     if (activePreset) {
       const tierScaleFactor =
         viewportTier === 'mobile'
-          ? 0.72
+          ? 0.62
           : viewportTier === 'tablet'
-            ? 0.88
+            ? 0.84
             : 1.0;
       targetX = 0;
       targetY =
-        activePreset.elevation + (viewportTier === 'mobile' ? 0.44 : 0.04);
-      targetZ = viewportTier === 'mobile' ? 0.1 : 0.45;
+        (viewportTier === 'mobile' ? 0.3 : 0.06) + activePreset.elevation * 0.4;
+      targetZ = 0;
       targetRotX = activePreset.rotation[0];
       targetRotY = activePreset.rotation[1];
       targetRotZ = activePreset.rotation[2];

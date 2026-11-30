@@ -57,15 +57,15 @@ export const CAMERA_PRESETS: CameraPreset[] = [
     description: 'Centered view of the primary wordmark and Dynamic Ribbon.',
     rotation: [0.04, 0, 0],
     elevation: 0.04,
-    scale: 1.18,
+    scale: 0.76,
   },
   {
     id: 'crown',
     label: 'Pull-Tab Crown',
     description: 'Top-down angle highlighting the 202 necked-in rim and stay-on pull-tab.',
     rotation: [0.95, 0.45, 0],
-    elevation: 0.14,
-    scale: 1.24,
+    elevation: 0.08,
+    scale: 0.78,
   },
   {
     id: 'ribbon',
@@ -73,7 +73,7 @@ export const CAMERA_PRESETS: CameraPreset[] = [
     description: 'Three-quarter sweep across the curved band and variant contrast.',
     rotation: [-0.08, 1.35, -0.1],
     elevation: 0.0,
-    scale: 1.16,
+    scale: 0.76,
   },
   {
     id: 'profile',
@@ -81,7 +81,7 @@ export const CAMERA_PRESETS: CameraPreset[] = [
     description: 'Full side elevation showing the 211 body to 202 tapered shoulder.',
     rotation: [0.02, Math.PI, 0.08],
     elevation: 0.0,
-    scale: 1.14,
+    scale: 0.74,
   },
 ];
 

@@ -15,7 +15,7 @@
 }
 
 html {
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 3.5rem;
   background-color: var(--color-coke-red);
   color: var(--color-ink);
   overflow-x: clip;
@@ -33,6 +33,30 @@ h1, h2, h3, .font-display {
 
 .font-editorial {
   font-family: var(--font-serif), Georgia, serif;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+[tabindex] {
+  outline-color: var(--color-ink);
+}
+
+[data-surface="dark"] a,
+[data-surface="dark"] button,
+[data-surface="dark"] input,
+[data-surface="dark"] select,
+[data-surface="dark"] textarea,
+[data-surface="dark"] [tabindex],
+[data-surface="crimson"] a,
+[data-surface="crimson"] button,
+[data-surface="crimson"] input,
+[data-surface="crimson"] select,
+[data-surface="crimson"] textarea,
+[data-surface="crimson"] [tabindex] {
+  outline-color: var(--color-white);
 }
 
 :focus-visible {

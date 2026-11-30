@@ -16,10 +16,10 @@ export function HeroAct({ variant, onVariantChange }: HeroActProps) {
       id="hero"
       data-surface="crimson"
       aria-labelledby="hero-heading"
-      className="relative min-h-[100dvh] w-full scroll-mt-14 overflow-x-clip bg-[linear-gradient(180deg,#F40009_0%,#F40009_64%,#C40008_100%)] text-white"
+      className="relative min-h-[100dvh] w-full overflow-x-clip bg-[linear-gradient(180deg,#F40009_0%,#F40009_64%,#C40008_100%)] text-white"
     >
       <div className="mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-end px-4 pb-24 pt-[44dvh] sm:px-6 md:justify-center md:pb-28 md:pt-24 lg:px-8">
-        <div className="relative z-30 w-full rounded-lg bg-[#C40008] p-5 sm:p-7 md:w-[54%] md:bg-transparent md:p-0 lg:w-[50%]">
+        <div className="relative z-30 w-full rounded-lg bg-[#C40008] p-5 sm:p-7 md:w-[50%] md:bg-transparent md:p-0 lg:w-[50%]">
           <p className="font-editorial text-lg italic text-white md:inline-block md:rounded-md md:bg-[#C40008] md:px-3 md:py-1">
             355 mL / 12 fl oz Aluminum Can
           </p>

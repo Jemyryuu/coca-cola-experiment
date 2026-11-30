@@ -69,20 +69,39 @@ describe('choreography pose interpolation', () => {
     expect(pose.lightMood).toBe('crimson');
   });
 
-  it('keeps can centered horizontally and raised cleanly on mobile across all five acts', () => {
-    for (const p of [0, 0.28, 0.55, 0.8, 1]) {
+  it('keeps can centered horizontally and frustum-safe on mobile across all five acts', () => {
+    for (const p of [0, 0.28, 0.55, 1]) {
       const pose = getResponsivePose(p, 'mobile');
       expect(pose.position[0]).toBe(0);
-      expect(pose.position[1]).toBeCloseTo(0.56, 5);
-      expect(pose.scale).toBeLessThan(0.95);
+      expect(pose.position[1]).toBeCloseTo(0.84, 5);
+      expect(pose.position[2]).toBe(0);
+      expect(pose.scale).toBeLessThan(0.5);
     }
+
+    const labPose = getResponsivePose(0.8, 'mobile');
+    expect(labPose.position[0]).toBe(0);
+    expect(labPose.position[1]).toBeCloseTo(0.3, 5);
+    expect(labPose.position[2]).toBe(0);
+    expect(labPose.scale).toBeLessThan(0.52);
   });
 
-  it('scales horizontal offset by 0.72 and scale by 0.84 on tablet', () => {
-    const desktop = getResponsivePose(0.28, 'desktop');
-    const tablet = getResponsivePose(0.28, 'tablet');
-    expect(tablet.position[0]).toBeCloseTo(desktop.position[0] * 0.72, 5);
-    expect(tablet.scale).toBeCloseTo(desktop.scale * 0.84, 5);
+  it('keeps tablet poses inside portrait frustum bounds across all five acts', () => {
+    const desktopCraft = getResponsivePose(0.28, 'desktop');
+    const tabletCraft = getResponsivePose(0.28, 'tablet');
+    expect(tabletCraft.position[0]).toBeCloseTo(desktopCraft.position[0] * 0.44, 5);
+    expect(tabletCraft.scale).toBeCloseTo(desktopCraft.scale * 0.58, 5);
+
+    const desktopLab = getResponsivePose(0.8, 'desktop');
+    const tabletLab = getResponsivePose(0.8, 'tablet');
+    expect(tabletLab.position[0]).toBe(0);
+    expect(tabletLab.scale).toBeCloseTo(desktopLab.scale * 0.84, 5);
+
+    // Portrait 768x1024 half-width at z=0 is ~1.316; outer horizontal extent must stay safely inside
+    for (const p of [0, 0.28, 0.55, 0.8, 1]) {
+      const pose = getResponsivePose(p, 'tablet');
+      const outerX = Math.abs(pose.position[0]) + 0.66 * pose.scale;
+      expect(outerX).toBeLessThan(1.25);
+    }
   });
 
   it('alternates horizontal corridors on desktop between Hero, Craft, Zero Sugar, and Lab', () => {
@@ -124,7 +143,7 @@ describe('scrollStore mutators and scrollToSection', () => {
     expect(scrollStore.activePreset).toBeNull();
   });
 
-  it('uses Lenis scrollTo when registered and reduced motion is off', () => {
+  it('uses Lenis scrollTo with exact numeric offset when registered and reduced motion is off', () => {
     const scrollTo = vi.fn();
     registerLenis({ scrollTo } as unknown as Parameters<typeof registerLenis>[0]);
 
@@ -133,28 +152,49 @@ describe('scrollStore mutators and scrollToSection', () => {
 
     const section = document.createElement('section');
     section.id = 'craft';
+    vi.spyOn(section, 'getBoundingClientRect').mockReturnValue({
+      top: 956,
+      bottom: 1856,
+      left: 0,
+      right: 1440,
+      width: 1440,
+      height: 900,
+      x: 0,
+      y: 956,
+      toJSON: () => ({}),
+    });
     document.body.appendChild(section);
 
     scrollToSection('#craft');
-    expect(scrollTo).toHaveBeenCalledWith(section, expect.objectContaining({ offset: -56 }));
+    expect(scrollTo).toHaveBeenCalledWith(900, expect.objectContaining({ duration: expect.any(Number) }));
 
     section.remove();
   });
 
-  it('falls back to native scrollIntoView when Lenis is inactive', () => {
+  it('falls back to native window.scrollTo with exact 56px header offset when Lenis is inactive', () => {
+    const windowScrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     const section = document.createElement('section');
     section.id = 'studio-lab';
-    const scrollIntoView = vi.fn();
-    section.scrollIntoView = scrollIntoView;
+    vi.spyOn(section, 'getBoundingClientRect').mockReturnValue({
+      top: 2456,
+      bottom: 3300,
+      left: 0,
+      right: 1440,
+      width: 1440,
+      height: 844,
+      x: 0,
+      y: 2456,
+      toJSON: () => ({}),
+    });
     document.body.appendChild(section);
 
     scrollToSection('#studio-lab');
-    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+    expect(windowScrollTo).toHaveBeenCalledWith({ top: 2400, behavior: 'smooth' });
 
     section.remove();
   });
 
-  it('uses instant native scroll and bypasses Lenis when prefers-reduced-motion is active', () => {
+  it('uses instant native window.scrollTo and bypasses Lenis when prefers-reduced-motion is active', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
       matches: query === '(prefers-reduced-motion: reduce)',
       media: query,
@@ -166,18 +206,28 @@ describe('scrollStore mutators and scrollToSection', () => {
       dispatchEvent: () => false,
     }));
 
-    const scrollTo = vi.fn();
-    registerLenis({ scrollTo } as unknown as Parameters<typeof registerLenis>[0]);
+    const lenisScrollTo = vi.fn();
+    registerLenis({ scrollTo: lenisScrollTo } as unknown as Parameters<typeof registerLenis>[0]);
+    const windowScrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 
     const section = document.createElement('section');
     section.id = 'zero-sugar';
-    const scrollIntoView = vi.fn();
-    section.scrollIntoView = scrollIntoView;
+    vi.spyOn(section, 'getBoundingClientRect').mockReturnValue({
+      top: 1856,
+      bottom: 2756,
+      left: 0,
+      right: 1440,
+      width: 1440,
+      height: 900,
+      x: 0,
+      y: 1856,
+      toJSON: () => ({}),
+    });
     document.body.appendChild(section);
 
     scrollToSection('#zero-sugar');
-    expect(scrollTo).not.toHaveBeenCalled();
-    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto', block: 'start' });
+    expect(lenisScrollTo).not.toHaveBeenCalled();
+    expect(windowScrollTo).toHaveBeenCalledWith({ top: 1800, behavior: 'auto' });
 
     section.remove();
   });
@@ -190,6 +240,25 @@ describe('ScrollController lifecycle', () => {
     expect(scrollStore.activeAct).toBe('hero');
     expect(scrollStore.labInteractive).toBe(false);
     expect(() => unmount()).not.toThrow();
+  });
+
+  it('resets active camera preset and manual orbit when leaving studio-lab', () => {
+    scrollStore.activeAct = 'studio-lab';
+    setCameraPreset('crown');
+    nudgeManualYaw(0.8);
+    scrollStore.manualPitchOffset = 0.25;
+
+    const onActChange = vi.fn();
+    const { unmount } = render(createElement(ScrollController, { onActChange }));
+
+    // Initial syncState runs at scroll progress 0 -> 'hero', transitioning away from 'studio-lab'
+    expect(scrollStore.activeAct).toBe('hero');
+    expect(scrollStore.activePreset).toBeNull();
+    expect(scrollStore.manualYawOffset).toBe(0);
+    expect(scrollStore.manualPitchOffset).toBe(0);
+    expect(onActChange).toHaveBeenCalledWith('hero');
+
+    unmount();
   });
 
   it('skips Lenis initialization when prefers-reduced-motion is active', () => {

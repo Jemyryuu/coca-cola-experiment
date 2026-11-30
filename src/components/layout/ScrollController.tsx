@@ -7,7 +7,7 @@ import { useGSAP } from '@gsap/react';
 import Lenis from 'lenis';
 import { getActiveActForProgress } from '@/lib/choreography';
 import { prefersReducedMotion, subscribeReducedMotion } from '@/lib/reducedMotion';
-import { registerLenis, scrollStore } from '@/lib/scrollStore';
+import { registerLenis, resetManualOrbit, scrollStore } from '@/lib/scrollStore';
 import type { ActId } from '@/types/showcase';
 
 if (typeof window !== 'undefined') {
@@ -102,10 +102,16 @@ export function ScrollController({ onActChange }: ScrollControllerProps) {
       }
 
       const nextAct = getActiveActForProgress(clampedProgress);
+      const prevAct = lastActRef.current;
+
+      if (nextAct !== prevAct && nextAct !== 'studio-lab') {
+        resetManualOrbit();
+      }
+
       scrollStore.activeAct = nextAct;
       scrollStore.labInteractive = nextAct === 'studio-lab';
 
-      if (nextAct !== lastActRef.current) {
+      if (nextAct !== prevAct) {
         lastActRef.current = nextAct;
         onActChangeRef.current?.(nextAct);
       }

@@ -37,6 +37,8 @@ export function registerLenis(instance: Lenis | null): void {
   lenisInstance = instance;
 }
 
+const STICKY_HEADER_HEIGHT_PX = 56;
+
 export function scrollToSection(selector: string): void {
   if (typeof window === 'undefined' || typeof document === 'undefined') {
     return;
@@ -45,36 +47,43 @@ export function scrollToSection(selector: string): void {
   const reduced = prefersReducedMotion();
   const isTop = selector === '#hero' || selector === '#top' || selector === '#';
 
-  if (lenisInstance && !reduced) {
-    if (isTop) {
+  if (isTop) {
+    if (lenisInstance && !reduced) {
       lenisInstance.scrollTo(0, { duration: 1.1 });
       return;
     }
 
-    const target = document.querySelector(selector);
-    if (target instanceof HTMLElement) {
-      lenisInstance.scrollTo(target, { offset: -56, duration: 1.1 });
-      return;
-    }
-
-    lenisInstance.scrollTo(selector, { offset: -56, duration: 1.1 });
-    return;
-  }
-
-  const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
-
-  if (isTop) {
-    const heroTarget = document.querySelector('#hero');
-    if (heroTarget && typeof heroTarget.scrollIntoView === 'function') {
-      heroTarget.scrollIntoView({ behavior, block: 'start' });
-    } else if (typeof window.scrollTo === 'function') {
+    const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
+    if (typeof window.scrollTo === 'function') {
       window.scrollTo({ top: 0, behavior });
+    } else {
+      const heroTarget = document.querySelector('#hero');
+      if (heroTarget && typeof heroTarget.scrollIntoView === 'function') {
+        heroTarget.scrollIntoView({ behavior, block: 'start' });
+      }
     }
     return;
   }
 
   const target = document.querySelector(selector);
-  if (target && typeof target.scrollIntoView === 'function') {
+  if (!(target instanceof HTMLElement)) {
+    return;
+  }
+
+  const targetTop = Math.max(
+    0,
+    Math.round(target.getBoundingClientRect().top + window.scrollY - STICKY_HEADER_HEIGHT_PX),
+  );
+
+  if (lenisInstance && !reduced) {
+    lenisInstance.scrollTo(targetTop, { duration: 1.1 });
+    return;
+  }
+
+  const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
+  if (typeof window.scrollTo === 'function') {
+    window.scrollTo({ top: targetTop, behavior });
+  } else if (typeof target.scrollIntoView === 'function') {
     target.scrollIntoView({ behavior, block: 'start' });
   }
 }

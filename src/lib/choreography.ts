@@ -33,9 +33,9 @@ export const ACT_KEYFRAMES: readonly ActKeyframe[] = [
   {
     progress: 0.8,
     act: 'studio-lab',
-    position: [0.0, 0.08, 0.45],
+    position: [0.0, 0.06, 0.0],
     rotation: [0.05, 6.28, 0.0],
-    scale: 1.18,
+    scale: 0.76,
     lightMood: 'studio',
   },
   {
@@ -102,9 +102,10 @@ export function getResponsivePose(progress: number, tier: ViewportTier): CanPose
   const rawT = span > 0 ? (clamped - prev.progress) / span : 0;
   const eased = smoothstep(rawT);
 
-  let posX = lerp(prev.position[0], next.position[0], eased);
+  const rawPosX = lerp(prev.position[0], next.position[0], eased);
+  let posX = rawPosX;
   let posY = lerp(prev.position[1], next.position[1], eased);
-  const posZ = lerp(prev.position[2], next.position[2], eased);
+  let posZ = lerp(prev.position[2], next.position[2], eased);
 
   const rotX = lerp(prev.rotation[0], next.rotation[0], eased);
   const rotY = lerp(prev.rotation[1], next.rotation[1], eased);
@@ -113,13 +114,17 @@ export function getResponsivePose(progress: number, tier: ViewportTier): CanPose
   let scale = lerp(prev.scale, next.scale, eased);
   const lightMood = eased < 0.5 ? prev.lightMood : next.lightMood;
 
+  const splitBlend = Math.min(1, Math.abs(rawPosX) / 1.25);
+
   if (tier === 'tablet') {
-    posX *= 0.72;
-    scale *= 0.84;
+    posX *= 0.44;
+    posZ *= 0.5;
+    scale *= lerp(0.84, 0.58, splitBlend);
   } else if (tier === 'mobile') {
     posX = 0;
-    posY = 0.56;
-    scale *= 0.72;
+    posY = lerp(0.3, 0.84, splitBlend);
+    posZ = 0;
+    scale *= lerp(0.62, 0.41, splitBlend);
   }
 
   return {

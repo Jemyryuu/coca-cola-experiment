@@ -27,10 +27,10 @@ export function CraftAct() {
       id="craft"
       data-surface="light"
       aria-labelledby="craft-heading"
-      className="relative w-full scroll-mt-14 bg-[#FAF7F2] text-[#111111]"
+      className="relative w-full bg-[#FAF7F2] text-[#111111]"
     >
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-[44dvh] sm:px-6 md:py-24 lg:px-8 lg:py-32">
-        <div className="relative z-30 w-full rounded-lg bg-[#FAF7F2] p-5 sm:p-7 md:ml-auto md:w-[52%] md:p-0 lg:w-[48%]">
+        <div className="relative z-30 w-full rounded-lg bg-[#FAF7F2] p-5 sm:p-7 md:ml-auto md:w-[50%] md:p-0 lg:w-[48%]">
           <h2
             id="craft-heading"
             className="font-display text-[clamp(2.25rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.025em] text-[#111111] text-balance"
@@ -44,13 +44,13 @@ export function CraftAct() {
             the rolled double seam rigid under carbonation.
           </p>
 
-          <dl className="mt-8 grid grid-cols-2 border-y-2 border-[#111111] sm:grid-cols-4">
+          <dl className="mt-8 grid grid-cols-2 border-y-2 border-[#111111] lg:grid-cols-4">
             {SPEC_STRIP.map((spec, index) => (
               <div
                 key={spec.label}
                 className={`py-4 pr-3 ${
-                  index % 2 === 1 ? 'border-l border-[#111111]/20 pl-3 sm:pl-4' : ''
-                } ${index >= 2 ? 'border-t border-[#111111]/20 sm:border-t-0 sm:border-l sm:pl-4' : ''}`}
+                  index % 2 === 1 ? 'border-l border-[#111111]/20 pl-3 lg:pl-4' : ''
+                } ${index >= 2 ? 'border-t border-[#111111]/20 lg:border-t-0 lg:border-l lg:pl-4' : ''}`}
               >
                 <dt className="text-xs font-semibold text-[#4E4943] sm:text-sm">
                   {spec.label}

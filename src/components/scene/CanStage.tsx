@@ -70,6 +70,7 @@ function WebGLStageInner({
 
   const handlePointerDown = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
+      event.preventDefault();
       dragStateRef.current = {
         active: true,
         pointerId: event.pointerId,
@@ -155,11 +156,11 @@ function WebGLStageInner({
         </div>
       ) : null}
 
-      {/* Centered drag-to-orbit surface active only inside Act 4 (360 Studio Lab) */}
+      {/* Centered drag-to-orbit surface restricted to the unobstructed Studio Lab window */}
       {isStudioLab ? (
         <div
           aria-label="Drag to rotate 3D Coca-Cola can. Double-click to reset view."
-          className="pointer-events-auto absolute inset-x-[12%] top-[16%] bottom-[34%] cursor-grab touch-none active:cursor-grabbing"
+          className="pointer-events-auto absolute inset-x-[15%] top-[20%] bottom-[38%] cursor-grab select-none touch-pan-y active:cursor-grabbing md:top-[19%] md:bottom-[24%]"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={endPointerDrag}

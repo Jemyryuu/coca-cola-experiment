@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, lazy, useState, useSyncExternalStore } from 'react';
+import { Suspense, lazy, useCallback, useState, useSyncExternalStore } from 'react';
 import { ScrollController } from '@/components/layout/ScrollController';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ClosingAct } from '@/components/sections/ClosingAct';
@@ -46,9 +46,16 @@ export default function HomePage() {
   const [activeAct, setActiveAct] = useState<ActId>('hero');
   const [activePreset, setActivePreset] = useState<CameraPresetId | null>(null);
 
+  const handleActChange = useCallback((nextAct: ActId) => {
+    setActiveAct(nextAct);
+    if (nextAct !== 'studio-lab') {
+      setActivePreset(null);
+    }
+  }, []);
+
   return (
     <div className="relative min-h-screen w-full overflow-x-clip">
-      <ScrollController onActChange={setActiveAct} />
+      <ScrollController onActChange={handleActChange} />
 
       <SiteHeader
         variant={variant}

@@ -24,10 +24,10 @@ export function ZeroSugarAct({
       id="zero-sugar"
       data-surface="dark"
       aria-labelledby="zero-sugar-heading"
-      className="relative w-full scroll-mt-14 bg-[#0B0B0D] text-white"
+      className="relative w-full bg-[#0B0B0D] text-white"
     >
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-[44dvh] sm:px-6 md:py-24 lg:px-8 lg:py-32">
-        <div className="relative z-30 w-full rounded-lg bg-[#0B0B0D] p-5 sm:p-7 md:w-[54%] md:p-0 lg:w-[48%]">
+        <div className="relative z-30 w-full rounded-lg bg-[#0B0B0D] p-5 sm:p-7 md:w-[50%] md:p-0 lg:w-[48%]">
           <h2
             id="zero-sugar-heading"
             className="font-display text-[clamp(2.25rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.025em] text-white text-balance"
