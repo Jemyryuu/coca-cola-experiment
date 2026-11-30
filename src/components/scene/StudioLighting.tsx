@@ -51,20 +51,20 @@ const MOOD_PRESETS: Record<LightMood, MoodLightingPreset> = {
     rimKickerColor: hdrColor('#FFDFDF', 1.35),
   },
   paper: {
-    hemiIntensity: 0.42,
-    hemiGroundColor: new THREE.Color('#EAE2D6'),
-    keyIntensity: 0.95,
+    hemiIntensity: 0.24,
+    hemiGroundColor: new THREE.Color('#C8BEB0'),
+    keyIntensity: 0.88,
     keyColor: new THREE.Color('#FFFBF5'),
-    rimIntensity: 0.44,
+    rimIntensity: 0.42,
     rimColor: new THREE.Color('#FFFFFF'),
-    bounceIntensity: 0.45,
+    bounceIntensity: 0.22,
     bounceColor: new THREE.Color('#FAF7F2'),
-    domeColor: hdrColor('#CFC5B8', 1.0),
-    floorColor: hdrColor('#FAF7F2', 1.15),
-    keyScrimColor: hdrColor('#FFFBF4', 1.9),
-    fillColor: hdrColor('#FAF7F2', 1.15),
-    ringColor: hdrColor('#FFFFFF', 1.65),
-    rimKickerColor: hdrColor('#FFFFFF', 1.35),
+    domeColor: hdrColor('#988F84', 1.0),
+    floorColor: hdrColor('#EDE6DB', 1.0),
+    keyScrimColor: hdrColor('#FFFBF4', 1.85),
+    fillColor: hdrColor('#DDD5CA', 1.0),
+    ringColor: hdrColor('#FFFFFF', 1.6),
+    rimKickerColor: hdrColor('#FFFFFF', 1.3),
   },
   obsidian: {
     hemiIntensity: 0.34,
@@ -83,20 +83,20 @@ const MOOD_PRESETS: Record<LightMood, MoodLightingPreset> = {
     rimKickerColor: hdrColor('#FF4D54', 1.95),
   },
   studio: {
-    hemiIntensity: 0.42,
-    hemiGroundColor: new THREE.Color('#E6E8EC'),
-    keyIntensity: 0.96,
+    hemiIntensity: 0.24,
+    hemiGroundColor: new THREE.Color('#C8CCD4'),
+    keyIntensity: 0.9,
     keyColor: new THREE.Color('#FFFFFF'),
-    rimIntensity: 0.48,
+    rimIntensity: 0.44,
     rimColor: new THREE.Color('#F2F6FC'),
-    bounceIntensity: 0.42,
+    bounceIntensity: 0.2,
     bounceColor: new THREE.Color('#FFFFFF'),
-    domeColor: hdrColor('#DCDCE2', 1.0),
-    floorColor: hdrColor('#FFFFFF', 1.15),
-    keyScrimColor: hdrColor('#FFFDF9', 1.95),
-    fillColor: hdrColor('#FFFFFF', 1.15),
-    ringColor: hdrColor('#FFFFFF', 1.7),
-    rimKickerColor: hdrColor('#F4F7FC', 1.35),
+    domeColor: hdrColor('#9C9FA8', 1.0),
+    floorColor: hdrColor('#F2F3F6', 1.0),
+    keyScrimColor: hdrColor('#FFFDF9', 1.9),
+    fillColor: hdrColor('#E2E5EC', 1.0),
+    ringColor: hdrColor('#FFFFFF', 1.65),
+    rimKickerColor: hdrColor('#F4F7FC', 1.3),
   },
 };
 
@@ -558,7 +558,7 @@ export function StudioLighting({ activeAct }: StudioLightingProps) {
       {activeAct === 'studio-lab' ? (
         <ContactShadows
           position={[0, -0.87, 0]}
-          opacity={0.2}
+          opacity={0.25}
           scale={3.8}
           blur={2.8}
           far={2.6}
