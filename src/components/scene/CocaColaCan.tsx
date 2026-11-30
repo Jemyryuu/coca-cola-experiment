@@ -15,6 +15,7 @@ import {
 import {
   createBrushedMetalRoughnessMap,
   createCanLabelTexture,
+  createChilledFrostRoughnessMap,
 } from '@/lib/canTexture';
 import { getResponsivePose, getViewportTier } from '@/lib/choreography';
 import { scrollStore } from '@/lib/scrollStore';
@@ -36,6 +37,7 @@ export function CocaColaCan({
   assetConfig,
 }: CocaColaCanProps) {
   const groupRef = useRef<THREE.Group>(null);
+  const bodyMaterialRef = useRef<THREE.MeshPhysicalMaterial>(null);
   const initializedRef = useRef<boolean>(false);
   const reducedMotionRef = useRef<boolean>(false);
   const [overrideTexture, setOverrideTexture] = useState<THREE.Texture | null>(
@@ -58,6 +60,7 @@ export function CocaColaCan({
       original: createCanLabelTexture('original'),
       zero: createCanLabelTexture('zero'),
       brushedRoughness: createBrushedMetalRoughnessMap(),
+      frostRoughness: createChilledFrostRoughnessMap(),
     };
   }, []);
 
@@ -113,8 +116,16 @@ export function CocaColaCan({
       proceduralTextures.original.dispose();
       proceduralTextures.zero.dispose();
       proceduralTextures.brushedRoughness.dispose();
+      proceduralTextures.frostRoughness.dispose();
     };
   }, [geometries, proceduralTextures]);
+
+  // Force shader recompile when toggling clearcoatRoughnessMap on frosted state change
+  useEffect(() => {
+    if (bodyMaterialRef.current) {
+      bodyMaterialRef.current.needsUpdate = true;
+    }
+  }, [frosted]);
 
   // Track prefers-reduced-motion cleanly without causing per-frame re-renders
   useEffect(() => {
@@ -221,13 +232,17 @@ export function CocaColaCan({
         receiveShadow
       >
         <meshPhysicalMaterial
+          ref={bodyMaterialRef}
           map={activeLabelMap}
           color="#FFFFFF"
-          metalness={0.22}
+          metalness={0.26}
           roughness={0.22}
-          clearcoat={0.95}
-          clearcoatRoughness={0.1}
-          envMapIntensity={0.65}
+          clearcoat={1.0}
+          clearcoatRoughness={frosted ? 0.24 : 0.08}
+          clearcoatRoughnessMap={
+            frosted ? proceduralTextures.frostRoughness : null
+          }
+          envMapIntensity={0.95}
         />
       </mesh>
 
@@ -239,22 +254,24 @@ export function CocaColaCan({
         receiveShadow
       >
         <meshStandardMaterial
-          color="#D8DCE2"
-          metalness={0.9}
+          color="#F0F3F6"
+          metalness={0.93}
           roughness={1.0}
           roughnessMap={proceduralTextures.brushedRoughness}
-          envMapIntensity={0.95}
+          vertexColors
+          envMapIntensity={1.15}
         />
       </mesh>
 
       {/* Recessed 202 top lid with concentric countersink beads */}
       <mesh geometry={geometries.lid} dispose={null} receiveShadow>
         <meshStandardMaterial
-          color="#D2D7DF"
-          metalness={0.9}
+          color="#EDF0F4"
+          metalness={0.93}
           roughness={1.0}
           roughnessMap={proceduralTextures.brushedRoughness}
-          envMapIntensity={0.95}
+          vertexColors
+          envMapIntensity={1.15}
         />
       </mesh>
 
@@ -265,10 +282,10 @@ export function CocaColaCan({
         dispose={null}
       >
         <meshStandardMaterial
-          color="#8D94A0"
-          metalness={0.8}
+          color="#9BA3B0"
+          metalness={0.82}
           roughness={0.34}
-          envMapIntensity={0.95}
+          envMapIntensity={1.0}
         />
       </mesh>
 
@@ -280,11 +297,11 @@ export function CocaColaCan({
         castShadow
       >
         <meshStandardMaterial
-          color="#E0E4EA"
-          metalness={0.92}
+          color="#F0F3F6"
+          metalness={0.93}
           roughness={1.0}
           roughnessMap={proceduralTextures.brushedRoughness}
-          envMapIntensity={1.0}
+          envMapIntensity={1.15}
         />
       </mesh>
 
@@ -295,15 +312,15 @@ export function CocaColaCan({
         dispose={null}
       >
         <meshStandardMaterial
-          color="#CFD4DC"
-          metalness={0.92}
+          color="#E2E6EC"
+          metalness={0.93}
           roughness={0.22}
-          envMapIntensity={0.95}
+          envMapIntensity={1.1}
         />
       </mesh>
 
       {/* Toggleable chilled condensation droplet InstancedMesh */}
-      <CondensationLayer frosted={frosted} count={180} />
+      <CondensationLayer frosted={frosted} count={340} />
     </group>
   );
 }

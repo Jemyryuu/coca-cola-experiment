@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
 import {
   CAN_DIMENSIONS,
   createCanBodyGeometry,
@@ -6,6 +7,7 @@ import {
   createCanMetalShellGeometry,
   createPullTabGeometry,
   generateDropletTransforms,
+  weldLatheSeamNormals,
 } from '@/lib/canGeometry';
 
 describe('canGeometry 211/202 proportions', () => {
@@ -83,6 +85,93 @@ describe('canGeometry 211/202 proportions', () => {
       expect(radialDist).toBeLessThanOrEqual(CAN_DIMENSIONS.bodyRadius + 0.02);
       expect(drop.position[1]).toBeGreaterThanOrEqual(CAN_DIMENSIONS.labelMinY);
       expect(drop.position[1]).toBeLessThanOrEqual(CAN_DIMENSIONS.labelMaxY);
+    }
+  });
+
+  it('welds lathe seam normals cleanly across 360 degrees with zero discontinuity', () => {
+    const profile = [
+      new THREE.Vector2(0.6592, -0.5),
+      new THREE.Vector2(0.6606, 0.0),
+      new THREE.Vector2(0.53, 0.5),
+    ];
+    const segments = 48;
+    const raw = new THREE.LatheGeometry(profile, segments);
+    raw.computeVertexNormals();
+    weldLatheSeamNormals(raw, profile.length, segments);
+
+    const norm = raw.attributes.normal;
+    const lastColOffset = segments * profile.length;
+    for (let row = 0; row < profile.length; row += 1) {
+      const dx = Math.abs(norm.getX(row) - norm.getX(lastColOffset + row));
+      const dy = Math.abs(norm.getY(row) - norm.getY(lastColOffset + row));
+      const dz = Math.abs(norm.getZ(row) - norm.getZ(lastColOffset + row));
+      expect(dx).toBeLessThan(1e-6);
+      expect(dy).toBeLessThan(1e-6);
+      expect(dz).toBeLessThan(1e-6);
+      const len = Math.hypot(norm.getX(row), norm.getY(row), norm.getZ(row));
+      expect(len).toBeCloseTo(1, 5);
+    }
+    raw.dispose();
+
+    // Check welded seams and baked AO on shell and lid
+    const shell = createCanMetalShellGeometry();
+    const lid = createCanLidGeometry();
+    const body = createCanBodyGeometry();
+
+    expect(shell.attributes.color).toBeDefined();
+    expect(lid.attributes.color).toBeDefined();
+
+    const shellColors = shell.attributes.color;
+    let minShellAO = 1;
+    let maxShellAO = 0;
+    for (let i = 0; i < shellColors.count; i += 1) {
+      const r = shellColors.getX(i);
+      minShellAO = Math.min(minShellAO, r);
+      maxShellAO = Math.max(maxShellAO, r);
+    }
+    expect(minShellAO).toBeLessThan(0.8);
+    expect(maxShellAO).toBeCloseTo(1, 5);
+
+    // Check body geometry flush join radii and linear V UVs
+    const bodyPos = body.attributes.position;
+    const bodyUv = body.attributes.uv;
+    let foundMinYJoin = false;
+    let foundMaxYJoin = false;
+    for (let i = 0; i < bodyPos.count; i += 1) {
+      const y = bodyPos.getY(i);
+      const r = Math.hypot(bodyPos.getX(i), bodyPos.getZ(i));
+      if (Math.abs(y - CAN_DIMENSIONS.labelMinY) < 1e-5) {
+        expect(r).toBeCloseTo(0.6592, 4);
+        expect(bodyUv.getY(i)).toBeCloseTo(0, 4);
+        foundMinYJoin = true;
+      }
+      if (Math.abs(y - CAN_DIMENSIONS.labelMaxY) < 1e-5) {
+        expect(r).toBeCloseTo(0.6592, 4);
+        expect(bodyUv.getY(i)).toBeCloseTo(1, 4);
+        foundMaxYJoin = true;
+      }
+    }
+    expect(foundMinYJoin).toBe(true);
+    expect(foundMaxYJoin).toBe(true);
+
+    shell.dispose();
+    lid.dispose();
+    body.dispose();
+  });
+
+  it('produces all three organic droplet size tiers including vertically elongated tear droplets', () => {
+    const drops = generateDropletTransforms(340, 1886);
+    const fineCount = drops.filter((d) => d.scale[0] < 0.0065).length;
+    const mediumCount = drops.filter(
+      (d) => d.scale[0] >= 0.0065 && d.scale[0] < 0.0118,
+    ).length;
+    const tearDrops = drops.filter((d) => d.scale[0] >= 0.0118);
+
+    expect(fineCount).toBeGreaterThan(170);
+    expect(mediumCount).toBeGreaterThan(50);
+    expect(tearDrops.length).toBeGreaterThan(10);
+    for (const drop of tearDrops) {
+      expect(drop.scale[1] / drop.scale[0]).toBeGreaterThan(1.25);
     }
   });
 });

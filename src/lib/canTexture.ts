@@ -4,6 +4,8 @@ import type { CanVariant } from '@/types/showcase';
 const LABEL_WIDTH = 2048;
 const LABEL_HEIGHT = 1024;
 const ROUGHNESS_SIZE = 512;
+const FROST_WIDTH = 512;
+const FROST_HEIGHT = 256;
 
 function createSeededRandom(seed: number): () => number {
   let state = seed >>> 0;
@@ -279,10 +281,11 @@ function drawSideNutritionPanel(
   centerX: number,
   variant: CanVariant,
 ): void {
-  const panelW = 286;
-  const panelH = 328;
+  const panelW = 244;
+  const panelH = 324;
+  const padX = 16;
   const left = centerX - panelW * 0.5;
-  const top = 310;
+  const top = 312;
 
   ctx.save();
   // Clean editorial container with verified contrast
@@ -300,16 +303,16 @@ function drawSideNutritionPanel(
   ctx.fillStyle = '#FFFFFF';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.font = '700 22px system-ui, -apple-system, sans-serif';
-  ctx.fillText('NUTRITION FACTS', left + 22, top + 36);
+  ctx.font = '700 20px system-ui, -apple-system, sans-serif';
+  ctx.fillText('NUTRITION FACTS', left + padX, top + 36);
 
   ctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
-  ctx.font = '500 17px system-ui, -apple-system, sans-serif';
-  ctx.fillText('Serving Size: 355 mL Can', left + 22, top + 66);
+  ctx.font = '500 15.5px system-ui, -apple-system, sans-serif';
+  ctx.fillText('Serving Size: 355 mL Can', left + padX, top + 64);
 
   // Rule divider
   ctx.fillStyle = '#FFFFFF';
-  ctx.fillRect(left + 22, top + 86, panelW - 44, 3);
+  ctx.fillRect(left + padX, top + 84, panelW - padX * 2, 3);
 
   const rows: Array<[string, string]> =
     variant === 'zero'
@@ -329,20 +332,20 @@ function drawSideNutritionPanel(
         ];
 
   rows.forEach(([label, value], index) => {
-    const rowY = top + 118 + index * 40;
+    const rowY = top + 116 + index * 40;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
-    ctx.font = '500 19px system-ui, -apple-system, sans-serif';
+    ctx.font = '500 17.5px system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(label, left + 22, rowY);
+    ctx.fillText(label, left + padX, rowY);
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = '700 19px system-ui, -apple-system, sans-serif';
+    ctx.font = '700 17.5px system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText(value, left + panelW - 22, rowY);
+    ctx.fillText(value, left + panelW - padX, rowY);
 
     if (index < rows.length - 1) {
       ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
-      ctx.fillRect(left + 22, rowY + 20, panelW - 44, 1);
+      ctx.fillRect(left + padX, rowY + 20, panelW - padX * 2, 1);
     }
   });
 
@@ -471,7 +474,7 @@ export function createBrushedMetalRoughnessMap(): THREE.CanvasTexture {
       ctx.fillRect(0, y, ROUGHNESS_SIZE, 0.75 + rand() * 1.4);
     }
 
-    // Micro radial machining speckles
+    // Micro radial machining speckles wrapped across ROUGHNESS_SIZE for seamless tiling
     for (let i = 0; i < 300; i += 1) {
       const x = rand() * ROUGHNESS_SIZE;
       const y = rand() * ROUGHNESS_SIZE;
@@ -479,6 +482,9 @@ export function createBrushedMetalRoughnessMap(): THREE.CanvasTexture {
       const value = Math.round(44 + rand() * 22);
       ctx.fillStyle = `rgba(${value}, ${value}, ${value}, 0.45)`;
       ctx.fillRect(x, y, w, 1);
+      if (x + w > ROUGHNESS_SIZE) {
+        ctx.fillRect(x - ROUGHNESS_SIZE, y, w, 1);
+      }
     }
   }
 
@@ -487,6 +493,97 @@ export function createBrushedMetalRoughnessMap(): THREE.CanvasTexture {
   texture.colorSpace = THREE.NoColorSpace;
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
+  texture.anisotropy = 4;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Generates a 512x256 seamless linear scalar roughness map (NoColorSpace)
+ * simulating chilled condensation haze and wet meltwater trails across the
+ * clearcoat lacquer when frosted mode is active.
+ */
+export function createChilledFrostRoughnessMap(): THREE.CanvasTexture {
+  if (typeof document === 'undefined') {
+    const empty = new THREE.CanvasTexture(
+      undefined as unknown as HTMLCanvasElement,
+    );
+    empty.wrapS = THREE.RepeatWrapping;
+    empty.wrapT = THREE.ClampToEdgeWrapping;
+    return empty;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = FROST_WIDTH;
+  canvas.height = FROST_HEIGHT;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    // Base misty frost sheen (scalar ~156/255 = ~0.61 of clearcoatRoughness)
+    ctx.fillStyle = 'rgb(156, 156, 156)';
+    ctx.fillRect(0, 0, FROST_WIDTH, FROST_HEIGHT);
+
+    const rand = createSeededRandom(1915);
+
+    // Soft horizontally wrapped chilled vapor patches
+    for (let i = 0; i < 120; i += 1) {
+      const cx = rand() * FROST_WIDTH;
+      const cy = rand() * FROST_HEIGHT;
+      const r = 14 + rand() * 34;
+      const tone = rand() > 0.35 ? 195 + Math.round(rand() * 50) : 112 + Math.round(rand() * 32);
+
+      const drawPatch = (px: number): void => {
+        const grad = ctx.createRadialGradient(px, cy, 0, px, cy, r);
+        grad.addColorStop(0, `rgba(${tone}, ${tone}, ${tone}, 0.28)`);
+        grad.addColorStop(0.6, `rgba(${tone}, ${tone}, ${tone}, 0.1)`);
+        grad.addColorStop(1, `rgba(${tone}, ${tone}, ${tone}, 0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(px, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+      };
+
+      drawPatch(cx);
+      if (cx - r < 0) drawPatch(cx + FROST_WIDTH);
+      if (cx + r > FROST_WIDTH) drawPatch(cx - FROST_WIDTH);
+    }
+
+    // Subtle glossy vertical dew wipe tracks cutting gently through the chill
+    for (let i = 0; i < 36; i += 1) {
+      const x = rand() * FROST_WIDTH;
+      const y = rand() * (FROST_HEIGHT * 0.75);
+      const h = 24 + rand() * 72;
+      const w = 1.5 + rand() * 2.5;
+      const grad = ctx.createLinearGradient(x, y, x, y + h);
+      grad.addColorStop(0, 'rgba(72, 72, 72, 0)');
+      grad.addColorStop(0.25, 'rgba(72, 72, 72, 0.32)');
+      grad.addColorStop(0.85, 'rgba(64, 64, 64, 0.42)');
+      grad.addColorStop(1, 'rgba(64, 64, 64, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, w, h);
+      if (x + w > FROST_WIDTH) {
+        ctx.fillRect(x - FROST_WIDTH, y, w, h);
+      }
+    }
+
+    // Fine micro-chill speckle grain wrapped across FROST_WIDTH
+    for (let i = 0; i < 900; i += 1) {
+      const x = rand() * FROST_WIDTH;
+      const y = rand() * FROST_HEIGHT;
+      const v = Math.round(115 + rand() * 125);
+      const size = 1 + rand() * 1.4;
+      ctx.fillStyle = `rgba(${v}, ${v}, ${v}, 0.24)`;
+      ctx.fillRect(x, y, size, size);
+      if (x + size > FROST_WIDTH) {
+        ctx.fillRect(x - FROST_WIDTH, y, size, size);
+      }
+    }
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.NoColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
   texture.anisotropy = 4;
   texture.needsUpdate = true;
   return texture;

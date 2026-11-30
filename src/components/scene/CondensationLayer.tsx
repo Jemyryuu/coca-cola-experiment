@@ -15,7 +15,7 @@ const SETTLE_EPSILON = 0.0005;
 
 export function CondensationLayer({
   frosted,
-  count = 180,
+  count = 340,
 }: CondensationLayerProps) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const currentScaleRef = useRef<number>(frosted ? 1.0 : MIN_SCALE);
@@ -27,22 +27,24 @@ export function CondensationLayer({
     [count],
   );
 
-  const sphereGeo = useMemo(() => new THREE.SphereGeometry(1, 12, 10), []);
+  const sphereGeo = useMemo(() => new THREE.SphereGeometry(1, 16, 12), []);
 
   const dropletMat = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
         color: '#FFFFFF',
-        metalness: 0.05,
+        metalness: 0.0,
         roughness: 0.02,
+        transmission: 0.95,
+        ior: 1.333,
+        thickness: 0.028,
+        attenuationColor: new THREE.Color('#FFFFFF'),
+        attenuationDistance: 1.5,
         clearcoat: 1.0,
         clearcoatRoughness: 0.02,
-        ior: 1.333,
-        reflectivity: 1.0,
-        envMapIntensity: 1.85,
-        transparent: true,
-        opacity: 0.34,
-        depthWrite: false,
+        specularIntensity: 1.0,
+        envMapIntensity: 1.75,
+        transparent: false,
       }),
     [],
   );

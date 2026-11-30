@@ -131,6 +131,8 @@ function WebGLStageInner({
           antialias: true,
           alpha: true,
           powerPreference: 'high-performance',
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.04,
         }}
         camera={{ position: [0, 0, 5.4], fov: 36 }}
         onCreated={handleCreated}

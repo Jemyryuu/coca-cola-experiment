@@ -10,7 +10,7 @@ export const ACT_KEYFRAMES: readonly ActKeyframe[] = [
     progress: 0.0,
     act: 'hero',
     position: [1.48, -0.04, 0],
-    rotation: [0.06, -0.32, -0.12],
+    rotation: [0.06, -0.22, -0.11],
     scale: 1.06,
     lightMood: 'crimson',
   },
